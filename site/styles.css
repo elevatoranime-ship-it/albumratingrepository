@@ -4690,21 +4690,20 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 /* секции обычным потоком — естественный скролл, разделение тонкой линией */
 .lp__sec {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
   display: grid;
   align-content: center;
-  padding: 96px clamp(20px, 6vw, 72px) 72px;
+  padding: clamp(56px, 9vh, 92px) clamp(20px, 6vw, 72px);
   background: var(--bg);
 }
 .lp__sec + .lp__sec { border-top: 1px solid var(--line); }
 .lp__sec--hero {
+  min-height: 100vh;
+  min-height: 100dvh;
   z-index: 2; /* линия-подсказка уходит за границу слайда и видна поверх следующего */
   background:
     radial-gradient(80% 60% at 50% 28%, rgba(183, 168, 239, 0.07) 0%, transparent 70%),
     var(--bg);
 }
-.lp__sec--hero .lp__inner { position: relative; z-index: 1; }
 /* медленное дыхание света — фон живёт, но строго */
 .lp__sec--hero::before {
   content: '';
@@ -4747,7 +4746,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 }
 .lp__sec--enter { background: radial-gradient(70% 55% at 50% 80%, rgba(183, 168, 239, 0.06) 0%, transparent 70%), var(--bg); }
 
-.lp__inner { width: min(1080px, 100%); margin: 0 auto; }
+.lp__inner { position: relative; z-index: 1; width: min(1080px, 100%); margin: 0 auto; }
 .lp__inner--split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -4904,27 +4903,34 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp-shelf__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .lp-shelf__item { margin: 0; }
 .lp-cover {
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  display: grid;
-  place-items: center;
   box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.85);
-  font-family: var(--serif);
-  font-size: clamp(26px, 3vw, 36px);
-  color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(145deg, #23202f, #17171d); /* подложка, пока грузится картинка */
 }
-.lp-cover--a { background: linear-gradient(145deg, #2b2540, #17171d); }
-.lp-cover--b { background: linear-gradient(145deg, #40342b, #1d1917); }
-.lp-cover--c { background: linear-gradient(145deg, #2b3a40, #171d1f); }
 .lp-shelf__item figcaption {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 8px;
   margin-top: 8px;
   font-size: 12.5px;
   color: var(--text-dim);
 }
+.lp-shelf__meta { display: grid; gap: 2px; min-width: 0; }
+.lp-shelf__meta b,
+.lp-shelf__meta i {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+}
+.lp-shelf__meta b { font-weight: 500; color: var(--text); }
+.lp-shelf__meta i { font-size: 11.5px; color: var(--text-faint); }
 .lp-shelf__item figcaption em { font-style: normal; font-weight: 600; color: var(--text); }
 .lp.is-anim .lp-shelf__item { opacity: 0; }
 .lp.is-anim .lp__sec.is-in .lp-shelf__item { animation: lp-rise 0.7s var(--ge-ease) both; }
@@ -5070,10 +5076,108 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   color: var(--text-dim);
 }
 
+/* --- фоновые эффекты: у каждого слайда свой характер --- */
+.lp__fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+/* 01 · коллекция — редкая пыль, уносит влево-вверх */
+.lp__fx--dust .lp__p { animation-name: lp-drift-l; }
+@keyframes lp-drift-l {
+  0% { transform: translate3d(0, 8px, 0); opacity: 0; }
+  14% { opacity: var(--o, 0.2); }
+  50% { transform: translate3d(var(--dx, -16px), var(--dy, -44px), 0); }
+  86% { opacity: var(--o, 0.2); }
+  100% { transform: translate3d(calc(var(--dx, -16px) * -0.5), calc(var(--dy, -44px) * 1.7), 0); opacity: 0; }
+}
+
+/* 02 · оценки — светящиеся шлейфы слайдеров, уходят вправо */
+.lp__streak {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(183, 168, 239, 0.65), transparent);
+  opacity: 0;
+  animation: lp-streak var(--t, 10s) linear var(--d, 0s) infinite;
+}
+@keyframes lp-streak {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: var(--o, 0.35); }
+  70% { opacity: var(--o, 0.35); }
+  100% { transform: translateX(var(--dx, 140px)); opacity: 0; }
+}
+
+/* 03 · рейтинги — искры поднимаются снизу, как столбцы чарта */
+.lp__rise-p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(183, 168, 239, 0.75);
+  box-shadow: 0 0 8px rgba(183, 168, 239, 0.45);
+  opacity: 0;
+  animation: lp-rise-p var(--t, 12s) linear var(--d, 0s) infinite;
+}
+@keyframes lp-rise-p {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  12% { opacity: var(--o, 0.4); }
+  55% { transform: translateY(calc(var(--dy, -440px) * 0.55)) scale(1); }
+  88% { opacity: var(--o, 0.4); }
+  100% { transform: translateY(var(--dy, -440px)) scale(0.7); opacity: 0; }
+}
+
+/* 04 · аннотации — плавающие кавычки и многоточия */
+.lp__glyph {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-family: var(--serif);
+  font-size: var(--fs, 40px);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: lp-glyph var(--t, 46s) linear var(--d, 0s) infinite;
+}
+@keyframes lp-glyph {
+  0% { transform: translate3d(0, 6px, 0) rotate(var(--r, 0deg)); opacity: 0; }
+  16% { opacity: var(--o, 0.1); }
+  50% { transform: translate3d(var(--dx, 12px), var(--dy, -32px), 0) rotate(calc(var(--r, 0deg) + 6deg)); }
+  84% { opacity: var(--o, 0.1); }
+  100% { transform: translate3d(calc(var(--dx, 12px) * -0.6), calc(var(--dy, -32px) * 1.6), 0) rotate(var(--r, 0deg)); opacity: 0; }
+}
+
+/* 05 · вход — тёплое дыхание света за карточкой и угольки */
+.lp__sec--enter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(52% 46% at 50% 56%, rgba(214, 178, 128, 0.055), transparent 72%);
+  animation: lp-glow-warm 11s var(--ease-inout) infinite alternate;
+  pointer-events: none;
+}
+@keyframes lp-glow-warm {
+  from { transform: scale(1); opacity: 0.65; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+.lp__p--ember {
+  background: #e8c9a0;
+  box-shadow: 0 0 9px rgba(232, 201, 160, 0.85), 0 0 20px rgba(232, 201, 160, 0.35);
+  animation-name: lp-ember;
+}
+@keyframes lp-ember {
+  0% { transform: translate3d(0, 8px, 0) scale(0.8); opacity: 0; }
+  18% { opacity: var(--o, 0.6); }
+  50% { transform: translate3d(var(--dx, 20px), var(--dy, -70px), 0) scale(1); }
+  82% { opacity: var(--o, 0.6); }
+  100% { transform: translate3d(calc(var(--dx, 20px) * -0.5), calc(var(--dy, -70px) * 1.6), 0) scale(0.8); opacity: 0; }
+}
+
 /* телефон */
 @media (max-width: 760px) {
   .lp__nav { padding: 14px 18px; }
-  .lp__sec { padding: 76px 20px 56px; }
+  .lp__sec { padding: 52px 20px; }
   .lp__inner--split { grid-template-columns: 1fr; gap: 30px; }
   .lp-shelf { padding: 12px; }
   .lp-shelf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -5107,4 +5211,9 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   .lp__cue span::before { animation: none; }
   .lp__p { animation: none; opacity: var(--o, 0.3); }
   .lp__sec--hero::before { animation: none; }
+  .lp__fx--dust .lp__p { animation: none; opacity: var(--o, 0.2); }
+  .lp__streak { animation: none; opacity: var(--o, 0.3); }
+  .lp__rise-p { animation: none; opacity: var(--o, 0.4); }
+  .lp__glyph { animation: none; opacity: var(--o, 0.1); }
+  .lp__sec--enter::before { animation: none; }
 }

@@ -53,8 +53,9 @@ check('стили: fixed-скролл и reduce-motion',
   ['.view--landing', 'prefers-reduced-motion'].every((s) => stylesCss.includes(s)), true);
 check('секции без sticky-перекрытия (естественный скролл)',
   /\.lp__sec\s*\{[^}]*position:\s*sticky/.test(stylesCss), false);
-check('секции обычным потоком: 100dvh и разделение линией',
-  [/\.lp__sec\s*\{[^}]*min-height:\s*100dvh/, /\.lp__sec \+ \.lp__sec \{ border-top:/].every((re) => re.test(stylesCss)), true);
+check('секции без пустых высот: только герой на весь экран, разделение линией',
+  [/\.lp__sec--hero\s*\{[^}]*min-height:\s*100dvh/, /\.lp__sec \+ \.lp__sec \{ border-top:/].every((re) => re.test(stylesCss))
+  && !/\.lp__sec\s*\{[^}]*min-height/.test(stylesCss), true);
 check('стили: навигация и прогресс выше секций',
   [/\.lp__nav\s*\{[^}]*z-index:\s*55/, /\.lp__progress\s*\{[^}]*z-index:\s*60/].every((re) => re.test(stylesCss)), true);
 check('плотный контент: полка, вкладки, пилюли, статистика',
@@ -65,6 +66,12 @@ check('герой: частицы, линия-скролл через край �
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s)), true);
 check('позиционирование: без «закрытого/только для двоих» и странной фразы',
   ['закрытый сайт', 'Только для двоих', 'без лишних глаз', 'без чужих глаз'].every((s) => !html.includes(s)), true);
+check('полка — настоящие обложки из репозитория, без пустышек-букв',
+  ['covers/music.jpg', 'covers/blonde.jpg', 'covers/chromakopia.jpg', 'covers/gnx.jpg',
+    'covers/afterlyfe.jpg', 'covers/hurry-up-tomorrow.jpg'].every((s) => html.includes(s))
+  && !html.includes('lp-cover--a'), true);
+check('у каждого слайда свой фоновый эффект',
+  ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers'].every((s) => html.includes(s)), true);
 
 /* --- поведение --- */
 async function boot() {

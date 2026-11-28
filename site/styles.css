@@ -4699,7 +4699,6 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__sec--hero {
   min-height: 100vh;
   min-height: 100dvh;
-  z-index: 2; /* линия-подсказка уходит за границу слайда и видна поверх следующего */
   background:
     radial-gradient(80% 60% at 50% 28%, rgba(183, 168, 239, 0.07) 0%, transparent 70%),
     var(--bg);
@@ -4808,57 +4807,34 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__copy--center { text-align: center; }
 .lp__copy--center .lp__text { margin-inline: auto; }
 
-/* индикатор скролла: подпись, линия через границу слайда и светящаяся точка */
-.lp__cue {
-  position: absolute;
-  left: 50%;
-  bottom: -40px;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: grid;
-  justify-items: center;
+/* подсказка скролла — в потоке контента, под статистикой */
+.lp__down {
+  display: flex;
+  align-items: center;
   gap: 12px;
-}
-.lp__cue i {
-  font-style: normal;
+  margin-top: 36px;
   font-size: 11px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
-.lp__cue span {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 76px;
-  overflow: hidden;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.16));
-}
-.lp__cue span::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 34%;
-  background: var(--accent-line);
-  animation: lp-cue 1.9s var(--ease-inout) infinite;
-}
-.lp__cue::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -2px;
-  width: 5px;
-  height: 5px;
+.lp__down-ring {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--accent-line);
-  box-shadow: 0 0 10px rgba(183, 168, 239, 0.6);
-  transform: translateX(-50%);
+  color: var(--text-dim);
 }
-@keyframes lp-cue {
-  0% { transform: translateY(-120%); }
-  60%, 100% { transform: translateY(320%); }
+.lp__down-ring svg {
+  width: 14px;
+  height: 14px;
+  animation: lp-down-bob 2.1s var(--ease-inout) infinite;
+}
+@keyframes lp-down-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
 }
 
 /* появление: скрыто только при живой анимации (класс ставит JS) */
@@ -5184,7 +5160,6 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   .lp__stats { gap: 18px; margin-top: 32px; }
   .lp-track { grid-template-columns: 22px 1fr minmax(70px, 110px) 34px; gap: 9px; padding: 10px 12px; }
   .lp-bar { height: 42px; margin-bottom: 10px; }
-  .lp__cue { display: none; }
 }
 
 /* меньше движения — больше покоя */
@@ -5208,7 +5183,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     color: var(--text) !important;
     transition: none !important;
   }
-  .lp__cue span::before { animation: none; }
+  .lp__down-ring svg { animation: none; }
   .lp__p { animation: none; opacity: var(--o, 0.3); }
   .lp__sec--hero::before { animation: none; }
   .lp__fx--dust .lp__p { animation: none; opacity: var(--o, 0.2); }

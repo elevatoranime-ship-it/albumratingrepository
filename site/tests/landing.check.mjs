@@ -62,8 +62,9 @@ check('плотный контент: полка, вкладки, пилюли, 
   ['lp-shelf', 'lp-tabs', 'lp__pills', 'lp__stats'].every((s) => html.includes(s)), true);
 const prose = html.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="[^"]*"/g, '');
 check('слово на странице — ровно один раз (логотип)', (prose.match(/пространство/gi) ?? []).length, 1);
-check('герой: частицы, линия-скролл через край слайда и подпись',
-  ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s)), true);
+check('герой: частицы и подсказка скролла в потоке (без линии через край)',
+  ['lp__particles', 'lp__p--fire', 'lp__down', 'листайте'].every((s) => html.includes(s))
+  && !html.includes('lp__cue'), true);
 check('позиционирование: без «закрытого/только для двоих» и странной фразы',
   ['закрытый сайт', 'Только для двоих', 'без лишних глаз', 'без чужих глаз'].every((s) => !html.includes(s)), true);
 check('полка — настоящие обложки из репозитория, без пустышек-букв',

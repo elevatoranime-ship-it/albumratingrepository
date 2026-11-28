@@ -4699,9 +4699,51 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 }
 .lp__sec + .lp__sec { border-top: 1px solid var(--line); }
 .lp__sec--hero {
+  z-index: 2; /* линия-подсказка уходит за границу слайда и видна поверх следующего */
   background:
     radial-gradient(80% 60% at 50% 28%, rgba(183, 168, 239, 0.07) 0%, transparent 70%),
     var(--bg);
+}
+.lp__sec--hero .lp__inner { position: relative; z-index: 1; }
+/* медленное дыхание света — фон живёт, но строго */
+.lp__sec--hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 42% at 24% 26%, rgba(183, 168, 239, 0.07), transparent 70%),
+    radial-gradient(42% 38% at 78% 68%, rgba(140, 170, 230, 0.05), transparent 72%);
+  animation: lp-glow 16s var(--ease-inout) infinite alternate;
+  pointer-events: none;
+}
+@keyframes lp-glow {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.7; }
+  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); opacity: 1; }
+}
+
+/* частицы: редкая пыль и несколько «светлячков» */
+.lp__particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lp__p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: var(--o, 0.3);
+  animation: lp-drift var(--t, 42s) linear var(--d, 0s) infinite;
+}
+.lp__p--fire {
+  background: #c9beff;
+  box-shadow: 0 0 9px rgba(183, 168, 239, 0.9), 0 0 20px rgba(183, 168, 239, 0.4);
+}
+@keyframes lp-drift {
+  0% { transform: translate3d(0, 10px, 0); opacity: 0; }
+  14% { opacity: var(--o, 0.3); }
+  50% { transform: translate3d(var(--dx, 12px), var(--dy, -48px), 0); }
+  86% { opacity: var(--o, 0.3); }
+  100% { transform: translate3d(calc(var(--dx, 12px) * -0.6), calc(var(--dy, -48px) * 1.7), 0); opacity: 0; }
 }
 .lp__sec--enter { background: radial-gradient(70% 55% at 50% 80%, rgba(183, 168, 239, 0.06) 0%, transparent 70%), var(--bg); }
 
@@ -4767,27 +4809,57 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__copy--center { text-align: center; }
 .lp__copy--center .lp__text { margin-inline: auto; }
 
-/* индикатор скролла в герое */
+/* индикатор скролла: подпись, линия через границу слайда и светящаяся точка */
 .lp__cue {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: -40px;
   transform: translateX(-50%);
-  width: 1px;
-  height: 52px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.12);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.lp__cue i {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 .lp__cue span {
+  position: relative;
   display: block;
+  width: 1px;
+  height: 76px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.16));
+}
+.lp__cue span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 100%;
-  height: 40%;
+  height: 34%;
   background: var(--accent-line);
-  animation: lp-cue 1.7s var(--ease-inout) infinite;
+  animation: lp-cue 1.9s var(--ease-inout) infinite;
+}
+.lp__cue::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-line);
+  box-shadow: 0 0 10px rgba(183, 168, 239, 0.6);
+  transform: translateX(-50%);
 }
 @keyframes lp-cue {
-  0% { transform: translateY(-110%); }
-  60%, 100% { transform: translateY(260%); }
+  0% { transform: translateY(-120%); }
+  60%, 100% { transform: translateY(320%); }
 }
 
 /* появление: скрыто только при живой анимации (класс ставит JS) */
@@ -5032,5 +5104,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     color: var(--text) !important;
     transition: none !important;
   }
-  .lp__cue span { animation: none; }
+  .lp__cue span::before { animation: none; }
+  .lp__p { animation: none; opacity: var(--o, 0.3); }
+  .lp__sec--hero::before { animation: none; }
 }

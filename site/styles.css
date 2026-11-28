@@ -4881,6 +4881,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp-cover {
   display: block;
   width: 100%;
+  height: auto; /* без этого атрибут height="320" делает бокс вертикальным и обходит aspect-ratio */
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 10px;

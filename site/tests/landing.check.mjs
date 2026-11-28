@@ -67,6 +67,8 @@ check('герой: частицы и подсказка скролла в пот
   && !html.includes('lp__cue'), true);
 check('позиционирование: без «закрытого/только для двоих» и странной фразы',
   ['закрытый сайт', 'Только для двоих', 'без лишних глаз', 'без чужих глаз'].every((s) => !html.includes(s)), true);
+check('обложки строго квадратные: height:auto у img с атрибутами width/height',
+  /\.lp-cover\s*\{[^}]*height:\s*auto/.test(stylesCss), true);
 check('полка — настоящие обложки из репозитория, без пустышек-букв',
   ['covers/music.jpg', 'covers/blonde.jpg', 'covers/chromakopia.jpg', 'covers/gnx.jpg',
     'covers/afterlyfe.jpg', 'covers/hurry-up-tomorrow.jpg'].every((s) => html.includes(s))

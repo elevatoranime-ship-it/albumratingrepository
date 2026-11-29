@@ -4699,6 +4699,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__sec--hero {
   min-height: 100vh;
   min-height: 100dvh;
+  z-index: 2; /* линия-подсказка уходит за границу слайда и видна поверх следующего */
   background:
     radial-gradient(80% 60% at 50% 28%, rgba(183, 168, 239, 0.07) 0%, transparent 70%),
     var(--bg);
@@ -4807,61 +4808,57 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__copy--center { text-align: center; }
 .lp__copy--center .lp__text { margin-inline: auto; }
 
-/* подсказка скролла внизу героя: кольцо со стрелкой, «листайте» и шлейф с бликом */
+/* индикатор скролла: подпись, линия через границу слайда и светящаяся точка */
 .lp__cue {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: -40px;
   transform: translateX(-50%);
   z-index: 3;
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 12px;
 }
-.lp__cue-row { display: flex; align-items: center; gap: 10px; }
-.lp__cue-text {
+.lp__cue i {
+  font-style: normal;
   font-size: 11px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
-.lp__cue-line {
+.lp__cue span {
   position: relative;
+  display: block;
   width: 1px;
-  height: 54px;
+  height: 76px;
   overflow: hidden;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.16));
 }
-.lp__cue-line i {
+.lp__cue span::before {
+  content: '';
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
-  height: 38%;
+  height: 34%;
   background: var(--accent-line);
-  animation: lp-cue 1.8s var(--ease-inout) infinite;
+  animation: lp-cue 1.9s var(--ease-inout) infinite;
+}
+.lp__cue::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-line);
+  box-shadow: 0 0 10px rgba(183, 168, 239, 0.6);
+  transform: translateX(-50%);
 }
 @keyframes lp-cue {
   0% { transform: translateY(-120%); }
-  60%, 100% { transform: translateY(290%); }
-}
-.lp__down-ring {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--text-dim);
-}
-.lp__down-ring svg {
-  width: 14px;
-  height: 14px;
-  animation: lp-down-bob 2.1s var(--ease-inout) infinite;
-}
-@keyframes lp-down-bob {
-  0%, 100% { transform: translateY(-2px); }
-  50% { transform: translateY(2px); }
+  60%, 100% { transform: translateY(320%); }
 }
 
 /* появление: скрыто только при живой анимации (класс ставит JS) */
@@ -5212,8 +5209,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     color: var(--text) !important;
     transition: none !important;
   }
-  .lp__down-ring svg { animation: none; }
-  .lp__cue-line i { animation: none; }
+  .lp__cue span::before { animation: none; }
   .lp__p { animation: none; opacity: var(--o, 0.3); }
   .lp__sec--hero::before { animation: none; }
   .lp__fx--dust .lp__p { animation: none; opacity: var(--o, 0.2); }

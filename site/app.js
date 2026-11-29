@@ -21462,14 +21462,23 @@ ${suffix}`;
     }
     const tabBtns = [...lp.querySelectorAll(".lp-tabs__btn")];
     const rankSets = [...lp.querySelectorAll(".lp-rank__set")];
+    let setSwapTimer = 0;
     for (const btn of tabBtns) {
       btn.addEventListener("click", () => {
+        const next = rankSets.find((set) => set.dataset.set === btn.dataset.set);
+        const current = rankSets.find((set) => set.classList.contains("is-active"));
+        if (!next || next === current) return;
         for (const b of tabBtns) {
           const on = b === btn;
           b.classList.toggle("is-on", on);
           b.setAttribute("aria-pressed", on ? "true" : "false");
         }
-        for (const set of rankSets) set.classList.toggle("is-active", set.dataset.set === btn.dataset.set);
+        window.clearTimeout(setSwapTimer);
+        if (current) current.classList.add("is-leaving");
+        setSwapTimer = window.setTimeout(() => {
+          for (const set of rankSets) set.classList.remove("is-active", "is-leaving");
+          next.classList.add("is-active");
+        }, current ? 260 : 0);
       });
     }
     const secs = [...lp.querySelectorAll(".lp__sec")];

@@ -5029,12 +5029,15 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp-rank { display: grid; gap: 10px; }
 .lp-rank__set { display: none; }
 .lp-rank__set.is-active { display: grid; gap: 10px; }
+.lp-rank__set.is-leaving { display: grid; gap: 10px; animation: lp-set-out 0.26s var(--ease-out) forwards; }
+@keyframes lp-set-out { to { opacity: 0; transform: translateY(-8px); } }
 .lp-rank__row {
   position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
+  min-height: 62px; /* строки одно- и двухстрочных вкладок одинаковы — без подёргиваний */
   padding: 11px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -5073,10 +5076,10 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp.is-anim .lp-rank__row { opacity: 0; }
 .lp.is-anim .lp-rank__row::before { transform: scaleX(0); }
 .lp.is-anim .lp__sec.is-in .lp-rank__set.is-active .lp-rank__row {
-  animation: lp-rise 0.6s var(--ge-ease) var(--rd, 0s) both;
+  animation: lp-rise 0.75s var(--ge-ease) var(--rd, 0s) both;
 }
 .lp.is-anim .lp__sec.is-in .lp-rank__set.is-active .lp-rank__row::before {
-  animation: lp-fill 0.9s var(--ge-ease) calc(var(--rd, 0s) + 0.18s) both;
+  animation: lp-fill 1.1s var(--ge-ease) calc(var(--rd, 0s) + 0.22s) both;
 }
 @keyframes lp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -5303,6 +5306,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     transform: none !important;
     transition: none !important;
   }
+  .lp-rank__set.is-leaving { animation: none; }
   .lp.is-anim .lp-rank__row { animation: none; opacity: 1 !important; }
   .lp.is-anim .lp-rank__row::before { animation: none; transform: none !important; }
   .lp.is-anim .lp-lyric.is-hl {

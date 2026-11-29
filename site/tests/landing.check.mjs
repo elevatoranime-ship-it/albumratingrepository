@@ -78,10 +78,11 @@ check('чарт: кликабельные вкладки и понятные р�
   ['lp-tabs__btn', 'lp-rank__set', 'data-set="artists"', 'Hurry Up Tomorrow', 'lp-rank__score'].every((s) => html.includes(s))
   && appSource.includes('lp-tabs__btn'), true);
 check('аннотации: кликабельные строки с номерами и карточки-реплики',
-  ['data-ann="1"', 'data-ann="2"', 'lp-ann-item', 'lp-lyric__n', 'открыть на Genius'].every((s) => html.includes(s))
-  && appSource.includes('data-ann'), true);
+  ['data-ann="1"', 'data-ann="2"', 'lp-ann-item', 'lp-lyric__n', 'открыть на Genius',
+    'ex-kiss', 'thirtysix', 'href="https://genius.com"', 'lp-ann-item__pic'].every((s) => html.includes(s))
+  && appSource.includes('data-ann') && appSource.includes('annBox'), true);
 check('у каждого слайда свой фоновый эффект',
-  ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers'].every((s) => html.includes(s)), true);
+  ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers', 'lp__fx--spark'].every((s) => html.includes(s)), true);
 
 /* --- поведение --- */
 async function boot() {

@@ -1764,13 +1764,31 @@ logoutBtn.addEventListener('click', () => {
     });
   }
 
-  // аннотации: клик по строке с номером подсвечивает её и показывает карточку
+  // аннотации: клик по строке с номером подсвечивает её и показывает карточку;
+  // высота контейнера перетекает плавно — слайд не прыгает при смене карточки
   const annLines = [...lp.querySelectorAll<HTMLButtonElement>('.lp-lyric[data-ann]')];
   const annItems = [...lp.querySelectorAll<HTMLElement>('.lp-ann-item')];
+  const annBox = lp.querySelector<HTMLElement>('.lp-anns');
+  let annH = 0;
   for (const line of annLines) {
     line.addEventListener('click', () => {
+      const prev = annItems.find((i) => i.classList.contains('is-active'));
+      const next = annItems.find((i) => i.dataset.ann === line.dataset.ann);
       for (const l of annLines) l.classList.toggle('is-hl', l === line);
-      for (const item of annItems) item.classList.toggle('is-active', item.dataset.ann === line.dataset.ann);
+      if (!next || prev === next) return;
+      const start = annBox ? annBox.offsetHeight : 0;
+      prev?.classList.remove('is-active');
+      next.classList.add('is-active');
+      if (annBox) {
+        const end = annBox.offsetHeight;
+        annBox.style.height = `${start}px`;
+        void annBox.offsetHeight;
+        annBox.style.height = `${end}px`;
+        window.clearTimeout(annH);
+        annH = window.setTimeout(() => {
+          annBox.style.height = '';
+        }, 520);
+      }
     });
   }
 

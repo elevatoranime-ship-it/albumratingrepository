@@ -4982,14 +4982,38 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   letter-spacing: 0.24em;
   color: var(--text-dim);
 }
-.lp-confirm { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 12.5px; letter-spacing: 0.04em; color: var(--text-dim); }
-.lp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.25; }
-.lp.is-anim .lp-dot { opacity: 0; }
+.lp-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+.lp-who { display: inline-flex; align-items: center; }
+.lp-who i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 168, 239, 0.45);
+  background: linear-gradient(145deg, rgba(183, 168, 239, 0.32), rgba(183, 168, 239, 0.1));
+}
+.lp-who i + i { margin-left: -6px; border-color: rgba(183, 168, 239, 0.3); background: linear-gradient(145deg, rgba(183, 168, 239, 0.22), rgba(183, 168, 239, 0.07)); }
+.lp-who i::after { content: '✓'; font-style: normal; font-size: 10px; font-weight: 700; color: var(--text); }
+.lp.is-anim .lp-who i { opacity: 0; }
 .lp.is-anim .lp-confirm span { opacity: 0; }
-.lp.is-anim .lp__sec.is-in .lp-dot { animation: lp-dot 0.5s var(--ge-ease) 0.85s both; }
-.lp.is-anim .lp__sec.is-in .lp-dot:nth-child(2) { animation-delay: 1.05s; }
+.lp.is-anim .lp__sec.is-in .lp-who i { animation: lp-dot 0.5s var(--ge-ease) 0.85s both; }
+.lp.is-anim .lp__sec.is-in .lp-who i:nth-child(2) { animation-delay: 1.05s; }
 .lp.is-anim .lp__sec.is-in .lp-confirm span { animation: lp-rise 0.6s var(--ge-ease) 1.25s both; }
-@keyframes lp-dot { from { opacity: 0; transform: scale(0.4); } to { opacity: 0.25; transform: none; } }
+@keyframes lp-dot { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
 
 /* бары рейтинга */
 .lp-bar { position: relative; height: 46px; margin-bottom: 14px; }
@@ -5103,9 +5127,9 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 }
 @keyframes lp-streak {
   0% { transform: translateX(0); opacity: 0; }
-  12% { opacity: var(--o, 0.35); }
-  70% { opacity: var(--o, 0.35); }
-  100% { transform: translateX(var(--dx, 140px)); opacity: 0; }
+  8% { opacity: var(--o, 0.35); }
+  90% { opacity: var(--o, 0.35); }
+  100% { transform: translateX(var(--dx, 40vw)); opacity: 0; }
 }
 
 /* 03 · рейтинги — искры поднимаются снизу, как столбцы чарта */
@@ -5175,6 +5199,20 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   100% { transform: translate3d(calc(var(--dx, 20px) * -0.5), calc(var(--dy, -70px) * 1.6), 0) scale(0.8); opacity: 0; }
 }
 
+/* 02 · оценки — прохладный боковой свет за списком */
+.lp__sec--scores::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 68% at 86% 42%, rgba(146, 168, 240, 0.07), transparent 72%);
+  animation: lp-glow-side 13s var(--ease-inout) infinite alternate;
+  pointer-events: none;
+}
+@keyframes lp-glow-side {
+  from { transform: translate3d(0, -1.5%, 0) scale(1); opacity: 0.7; }
+  to { transform: translate3d(-2%, 2%, 0) scale(1.05); opacity: 1; }
+}
+
 /* телефон */
 @media (max-width: 760px) {
   .lp__nav { padding: 14px 18px; }
@@ -5193,6 +5231,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   .lp.is-anim .lp__up,
   .lp.is-anim .lp-shelf__item,
   .lp.is-anim .lp-dot,
+  .lp.is-anim .lp-who i,
   .lp.is-anim .lp-confirm span,
   .lp.is-anim .lp-ann {
     opacity: 1 !important;
@@ -5217,4 +5256,5 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   .lp__rise-p { animation: none; opacity: var(--o, 0.4); }
   .lp__glyph { animation: none; opacity: var(--o, 0.1); }
   .lp__sec--enter::before { animation: none; }
+  .lp__sec--scores::before { animation: none; }
 }

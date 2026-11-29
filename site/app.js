@@ -21460,6 +21460,18 @@ ${suffix}`;
         target?.scrollIntoView?.({ behavior: "smooth", block: "start" });
       });
     }
+    const tabBtns = [...lp.querySelectorAll(".lp-tabs__btn")];
+    const rankSets = [...lp.querySelectorAll(".lp-rank__set")];
+    for (const btn of tabBtns) {
+      btn.addEventListener("click", () => {
+        for (const b of tabBtns) {
+          const on = b === btn;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        for (const set of rankSets) set.classList.toggle("is-active", set.dataset.set === btn.dataset.set);
+      });
+    }
     const secs = [...lp.querySelectorAll(".lp__sec")];
     const playCardEnter = () => {
       card.classList.remove("enter");

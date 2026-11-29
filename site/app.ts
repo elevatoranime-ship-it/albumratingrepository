@@ -1740,6 +1740,20 @@ logoutBtn.addEventListener('click', () => {
     });
   }
 
+  // вкладки чарта: клик переключает набор строк, активная вкладка «пружинит»
+  const tabBtns = [...lp.querySelectorAll<HTMLButtonElement>('.lp-tabs__btn')];
+  const rankSets = [...lp.querySelectorAll<HTMLElement>('.lp-rank__set')];
+  for (const btn of tabBtns) {
+    btn.addEventListener('click', () => {
+      for (const b of tabBtns) {
+        const on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      for (const set of rankSets) set.classList.toggle('is-active', set.dataset.set === btn.dataset.set);
+    });
+  }
+
   // секции проявляются при появлении в кадре; карточка входа «въезжает» при
   // скролле к последней секции. Без IntersectionObserver (старые браузеры,
   // jsdom) — показываем всё сразу, без анимации ожидания.

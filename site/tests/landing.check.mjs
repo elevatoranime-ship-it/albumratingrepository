@@ -74,6 +74,9 @@ check('полка — настоящие обложки из репозитор�
   ['covers/music.jpg', 'covers/blonde.jpg', 'covers/chromakopia.jpg', 'covers/gnx.jpg',
     'covers/afterlyfe.jpg', 'covers/hurry-up-tomorrow.jpg'].every((s) => html.includes(s))
   && !html.includes('lp-cover--a'), true);
+check('чарт: кликабельные вкладки и понятные ранги с баллами',
+  ['lp-tabs__btn', 'lp-rank__set', 'data-set="artists"', 'Hurry Up Tomorrow', 'lp-rank__score'].every((s) => html.includes(s))
+  && appSource.includes('lp-tabs__btn'), true);
 check('у каждого слайда свой фоновый эффект',
   ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers'].every((s) => html.includes(s)), true);
 

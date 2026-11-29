@@ -173,13 +173,43 @@
             <h2 class="lp__h2 lp__up" style="--d:.08s">Честный чарт</h2>
             <p class="lp__text lp__up" style="--d:.16s">Альбомы, артисты, синглы и треки — только из подтверждённых оценок, без случайных баллов.</p>
           </div>
-          <div class="lp__demo lp__up" style="--d:.22s" aria-hidden="true">
-            <div class="lp-tabs"><span class="is-on">Альбомы</span><span>Артисты</span><span>Синглы</span><span>Треки</span></div>
-            <div class="lp-bar"><i style="--v:.94;--d:.1s"></i><span>1 · альбом года</span></div>
-            <div class="lp-bar"><i style="--v:.81;--d:.22s"></i><span>2 · сингл</span></div>
-            <div class="lp-bar"><i style="--v:.67;--d:.34s"></i><span>3 · релиз</span></div>
-            <div class="lp-bar"><i style="--v:.55;--d:.46s"></i><span>4 · трек</span></div>
-            <div class="lp-bar"><i style="--v:.42;--d:.58s"></i><span>5 · коллаборация</span></div>
+          <div class="lp__demo lp__up" style="--d:.22s">
+            <div class="lp-tabs" role="group" aria-label="Вид рейтинга">
+              <button type="button" class="lp-tabs__btn is-on" data-set="albums" aria-pressed="true">Альбомы</button>
+              <button type="button" class="lp-tabs__btn" data-set="artists" aria-pressed="false">Артисты</button>
+              <button type="button" class="lp-tabs__btn" data-set="singles" aria-pressed="false">Синглы</button>
+              <button type="button" class="lp-tabs__btn" data-set="tracks" aria-pressed="false">Треки</button>
+            </div>
+            <div class="lp-rank">
+              <div class="lp-rank__set is-active" data-set="albums">
+                <div class="lp-rank__row" style="--w:.94;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Hurry Up Tomorrow</b><i>The Weeknd</i></span><strong class="lp-rank__score">9.4</strong></div>
+                <div class="lp-rank__row" style="--w:.91;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>CHROMAKOPIA</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">9.1</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>MUSIC</b><i>Playboi Carti</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.82;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>GNX</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">8.2</strong></div>
+                <div class="lp-rank__row" style="--w:.74;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>AftërLyfe</b><i>Yeat</i></span><strong class="lp-rank__score">7.4</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="artists">
+                <div class="lp-rank__row" style="--w:.93;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Kendrick Lamar</b><i>хип-хоп</i></span><strong class="lp-rank__score">9.3</strong></div>
+                <div class="lp-rank__row" style="--w:.90;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>The Weeknd</b><i>R&B</i></span><strong class="lp-rank__score">9.0</strong></div>
+                <div class="lp-rank__row" style="--w:.89;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>Tyler, The Creator</b><i>хип-хоп</i></span><strong class="lp-rank__score">8.9</strong></div>
+                <div class="lp-rank__row" style="--w:.85;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Playboi Carti</b><i>рэп</i></span><strong class="lp-rank__score">8.5</strong></div>
+                <div class="lp-rank__row" style="--w:.76;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Yeat</b><i>рэп</i></span><strong class="lp-rank__score">7.6</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="singles">
+                <div class="lp-rank__row" style="--w:.92;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Not Like Us</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">9.2</strong></div>
+                <div class="lp-rank__row" style="--w:.88;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>One Of The Girls</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.8</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>St. Chroma</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.83;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Evil J0RDAN</b><i>Playboi Carti</i></span><strong class="lp-rank__score">8.3</strong></div>
+                <div class="lp-rank__row" style="--w:.81;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Die For You</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.1</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="tracks">
+                <div class="lp-rank__row" style="--w:.93;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>N95</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">9.3</strong></div>
+                <div class="lp-rank__row" style="--w:.90;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>Stop Breathing</b><i>Playboi Carti</i></span><strong class="lp-rank__score">9.0</strong></div>
+                <div class="lp-rank__row" style="--w:.89;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>See You Again</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">8.9</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Blinding Lights</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.83;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Monëy So Big</b><i>Yeat</i></span><strong class="lp-rank__score">8.3</strong></div>
+              </div>
+            </div>
             <p class="lp-note">пересчитывается после каждого подтверждения</p>
           </div>
         </div>
@@ -1260,6 +1290,6 @@
   </div>
 
   <script src="config.js?v=72"></script>
-  <script src="app.js?v=75"></script>
+  <script src="app.js?v=76"></script>
 </body>
 </html>

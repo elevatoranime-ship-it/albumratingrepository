@@ -5149,7 +5149,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   60% { transform: scale(1.05); }
   100% { transform: scale(1); }
 }
-.lp-note { margin: 4px 0 0; font-size: 12.5px; letter-spacing: 0.04em; color: var(--text-faint); }
+.lp-note { margin: 18px 0 0; font-size: 12.5px; letter-spacing: 0.04em; color: var(--text-faint); }
 
 /* пилюли у входа */
 .lp__pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }

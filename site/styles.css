@@ -4807,16 +4807,43 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__copy--center { text-align: center; }
 .lp__copy--center .lp__text { margin-inline: auto; }
 
-/* подсказка скролла — в потоке контента, под статистикой */
-.lp__down {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 36px;
+/* подсказка скролла внизу героя: кольцо со стрелкой, «листайте» и шлейф с бликом */
+.lp__cue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.lp__cue-row { display: flex; align-items: center; gap: 10px; }
+.lp__cue-text {
   font-size: 11px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-faint);
+}
+.lp__cue-line {
+  position: relative;
+  width: 1px;
+  height: 54px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.16));
+}
+.lp__cue-line i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 38%;
+  background: var(--accent-line);
+  animation: lp-cue 1.8s var(--ease-inout) infinite;
+}
+@keyframes lp-cue {
+  0% { transform: translateY(-120%); }
+  60%, 100% { transform: translateY(290%); }
 }
 .lp__down-ring {
   display: grid;
@@ -5154,6 +5181,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 /* телефон */
 @media (max-width: 760px) {
   .lp__nav { padding: 14px 18px; }
+  .lp__cue { display: none; }
   .lp__sec { padding: 52px 20px; }
   .lp__inner--split { grid-template-columns: 1fr; gap: 30px; }
   .lp-shelf { padding: 12px; }
@@ -5185,6 +5213,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     transition: none !important;
   }
   .lp__down-ring svg { animation: none; }
+  .lp__cue-line i { animation: none; }
   .lp__p { animation: none; opacity: var(--o, 0.3); }
   .lp__sec--hero::before { animation: none; }
   .lp__fx--dust .lp__p { animation: none; opacity: var(--o, 0.2); }

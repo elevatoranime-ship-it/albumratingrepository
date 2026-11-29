@@ -77,6 +77,9 @@ check('полка — настоящие обложки из репозитор�
 check('чарт: кликабельные вкладки и понятные ранги с баллами',
   ['lp-tabs__btn', 'lp-rank__set', 'data-set="artists"', 'Hurry Up Tomorrow', 'lp-rank__score'].every((s) => html.includes(s))
   && appSource.includes('lp-tabs__btn'), true);
+check('аннотации: кликабельные строки с номерами и карточки-реплики',
+  ['data-ann="1"', 'data-ann="2"', 'lp-ann-item', 'lp-lyric__n', 'открыть на Genius'].every((s) => html.includes(s))
+  && appSource.includes('data-ann'), true);
 check('у каждого слайда свой фоновый эффект',
   ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers'].every((s) => html.includes(s)), true);
 

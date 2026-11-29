@@ -21481,6 +21481,14 @@ ${suffix}`;
         }, current ? 260 : 0);
       });
     }
+    const annLines = [...lp.querySelectorAll(".lp-lyric[data-ann]")];
+    const annItems = [...lp.querySelectorAll(".lp-ann-item")];
+    for (const line of annLines) {
+      line.addEventListener("click", () => {
+        for (const l of annLines) l.classList.toggle("is-hl", l === line);
+        for (const item of annItems) item.classList.toggle("is-active", item.dataset.ann === line.dataset.ann);
+      });
+    }
     const secs = [...lp.querySelectorAll(".lp__sec")];
     const playCardEnter = () => {
       card.classList.remove("enter");

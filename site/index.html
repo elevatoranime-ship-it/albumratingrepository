@@ -232,13 +232,31 @@
             <h2 class="lp__h2 lp__up" style="--d:.08s">Смысл между строк</h2>
             <p class="lp__text lp__up" style="--d:.16s">Тексты Genius, подсветка строк и аннотации — прямо в карточке трека, со ссылкой на источник.</p>
           </div>
-          <div class="lp__demo lp__up" style="--d:.22s" aria-hidden="true">
-            <div class="lp-lyric">Она меня хочет и она шарит</div>
-            <div class="lp-lyric is-hl">что я самый модный (Хочет)</div>
-            <div class="lp-lyric">Кидаю деньги в сауне (А)</div>
-            <div class="lp-lyric">Здесь спит город, здесь живём мы</div>
-            <div class="lp-ann"><b>аннотация</b><span>Аллюзия на трек «The Next Episode»</span></div>
-            <div class="lp-ann lp-ann--row"><i class="lp-ann__thumb"></i><span class="lp-ann__body"><b>аннотация</b><span>Кадр из клипа повторяет обложку альбома</span></span></div>
+          <div class="lp__demo lp__up" style="--d:.22s">
+            <p class="lp-genius">текст песни · genius</p>
+            <div class="lp-lyr">
+              <p class="lp-lyric">Она меня хочет и она шарит</p>
+              <button type="button" class="lp-lyric is-hl" data-ann="1">Что я самый модный (Хочет)<i class="lp-lyric__n">1</i></button>
+              <p class="lp-lyric">Кидаю деньги в сауне (А)</p>
+              <button type="button" class="lp-lyric" data-ann="2">Здесь спит город, здесь живём мы<i class="lp-lyric__n">2</i></button>
+              <p class="lp-lyric">Фонари гаснут один за другим</p>
+            </div>
+            <p class="lp-hint">строки с номером открываются по клику</p>
+            <div class="lp-anns">
+              <article class="lp-ann-item is-active" data-ann="1">
+                <header class="lp-ann-item__head"><span class="lp-ann-ava">З</span><b>Знаток</b><i>1 мая 2024</i></header>
+                <p>Аллюзия на трек «The Next Episode» — семпл узнаётся с первого такта.</p>
+                <span class="lp-ann-item__link">открыть на Genius ↗</span>
+              </article>
+              <article class="lp-ann-item" data-ann="2">
+                <header class="lp-ann-item__head"><span class="lp-ann-ava">М</span><b>Марк</b><i>12 июня 2024</i></header>
+                <div class="lp-ann-item__row">
+                  <img src="covers/gnx.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <p>Кадр из клипа повторяет обложку альбома — город ночью сквозь весь релиз.</p>
+                </div>
+                <span class="lp-ann-item__link">открыть на Genius ↗</span>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -1290,6 +1308,6 @@
   </div>
 
   <script src="config.js?v=72"></script>
-  <script src="app.js?v=77"></script>
+  <script src="app.js?v=78"></script>
 </body>
 </html>

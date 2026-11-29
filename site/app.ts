@@ -1764,6 +1764,16 @@ logoutBtn.addEventListener('click', () => {
     });
   }
 
+  // аннотации: клик по строке с номером подсвечивает её и показывает карточку
+  const annLines = [...lp.querySelectorAll<HTMLButtonElement>('.lp-lyric[data-ann]')];
+  const annItems = [...lp.querySelectorAll<HTMLElement>('.lp-ann-item')];
+  for (const line of annLines) {
+    line.addEventListener('click', () => {
+      for (const l of annLines) l.classList.toggle('is-hl', l === line);
+      for (const item of annItems) item.classList.toggle('is-active', item.dataset.ann === line.dataset.ann);
+    });
+  }
+
   // секции проявляются при появлении в кадре; карточка входа «въезжает» при
   // скролле к последней секции. Без IntersectionObserver (старые браузеры,
   // jsdom) — показываем всё сразу, без анимации ожидания.

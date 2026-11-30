@@ -21528,6 +21528,17 @@ ${suffix}`;
         }, current ? 260 : 0);
       });
     }
+    const maskBtn = lp.querySelector(".lp-mask");
+    maskBtn?.addEventListener("click", () => {
+      const scoresDemo = maskBtn.closest(".lp__demo");
+      if (!scoresDemo) return;
+      const spoiled = scoresDemo.classList.toggle("is-spoiled");
+      maskBtn.setAttribute("aria-pressed", String(spoiled));
+      for (const row of scoresDemo.querySelectorAll(".lp-track")) {
+        row.querySelector(".lp-track__val")?.setAttribute("aria-hidden", String(spoiled));
+        row.querySelector(".lp-track__mask")?.setAttribute("aria-hidden", String(!spoiled));
+      }
+    });
     const annLines = [...lp.querySelectorAll(".lp-lyric[data-ann]")];
     const annItems = [...lp.querySelectorAll(".lp-ann-item")];
     const annBox = lp.querySelector(".lp-anns");

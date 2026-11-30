@@ -81,6 +81,9 @@ check('аннотации: кликабельные строки с номера
   ['data-ann="1"', 'data-ann="2"', 'lp-ann-item', 'lp-lyric__n', 'открыть на Genius',
     'ex-kiss', 'thirtysix', 'href="https://genius.com"', 'lp-ann-item__pic'].every((s) => html.includes(s))
   && appSource.includes('data-ann') && appSource.includes('annBox'), true);
+check('слайд оценок: кнопка-спойлер переключает баллы на ***',
+  ['class="lp-mask"', 'aria-pressed="false"', 'lp-track__val', 'lp-track__mask'].every((s) => html.includes(s))
+  && appSource.includes('is-spoiled'), true);
 check('у каждого слайда свой фоновый эффект',
   ['lp__fx--dust', 'lp__fx--streak', 'lp__fx--rise', 'lp__fx--glyphs', 'lp__fx--embers', 'lp__fx--spark'].every((s) => html.includes(s)), true);
 

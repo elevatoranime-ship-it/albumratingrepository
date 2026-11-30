@@ -1812,6 +1812,19 @@ logoutBtn.addEventListener('click', () => {
     });
   }
 
+  // спойлер на слайде оценок: баллы плавно уходят в *** и обратно
+  const maskBtn = lp.querySelector<HTMLButtonElement>('.lp-mask');
+  maskBtn?.addEventListener('click', () => {
+    const scoresDemo = maskBtn.closest<HTMLElement>('.lp__demo');
+    if (!scoresDemo) return;
+    const spoiled = scoresDemo.classList.toggle('is-spoiled');
+    maskBtn.setAttribute('aria-pressed', String(spoiled));
+    for (const row of scoresDemo.querySelectorAll('.lp-track')) {
+      row.querySelector('.lp-track__val')?.setAttribute('aria-hidden', String(spoiled));
+      row.querySelector('.lp-track__mask')?.setAttribute('aria-hidden', String(!spoiled));
+    }
+  });
+
   // аннотации: клик по строке с номером подсвечивает её и показывает карточку;
   // высота контейнера перетекает плавно — слайд не прыгает при смене карточки
   const annLines = [...lp.querySelectorAll<HTMLButtonElement>('.lp-lyric[data-ann]')];

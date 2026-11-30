@@ -1625,13 +1625,61 @@ toggleBtn.addEventListener('click', () => {
   passwordInput.focus();
 });
 
+// поле «повтор пароля» раскрывается и схлопывается плавно — карточка не прыгает
+let confirmH = 0;
+const confirmEase = 'height .45s var(--ge-ease), margin-bottom .45s var(--ge-ease)';
+const swapFade = (el: HTMLElement): void => {
+  if (typeof el.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  }
+};
+function showConfirmField(): void {
+  window.clearTimeout(confirmH);
+  confirmField.style.cssText = '';
+  confirmField.hidden = false;
+  const end = confirmField.offsetHeight;
+  confirmField.style.overflow = 'hidden';
+  confirmField.style.height = '0px';
+  confirmField.style.marginBottom = '0px';
+  void confirmField.offsetHeight;
+  confirmField.style.transition = confirmEase;
+  confirmField.style.height = `${end}px`;
+  confirmField.style.marginBottom = '18px';
+  confirmH = window.setTimeout(() => {
+    confirmField.style.cssText = '';
+  }, 520);
+}
+function hideConfirmField(): void {
+  window.clearTimeout(confirmH);
+  const start = confirmField.offsetHeight;
+  confirmField.style.overflow = 'hidden';
+  confirmField.style.height = `${start}px`;
+  confirmField.style.marginBottom = '18px';
+  void confirmField.offsetHeight;
+  confirmField.style.transition = confirmEase;
+  confirmField.style.height = '0px';
+  confirmField.style.marginBottom = '0px';
+  confirmH = window.setTimeout(() => {
+    confirmField.hidden = true;
+    confirmField.style.cssText = '';
+  }, 520);
+}
 authSwitch.addEventListener('click', () => {
   isRegisterMode = !isRegisterMode;
   brandTitle.textContent = isRegisterMode ? 'Регистрация' : 'Вход';
   submitLabel.textContent = isRegisterMode ? 'Создать аккаунт' : 'Войти';
-  confirmField.hidden = !isRegisterMode;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    confirmField.hidden = !isRegisterMode;
+  } else if (isRegisterMode) {
+    showConfirmField();
+  } else {
+    hideConfirmField();
+  }
   authSwitchHint.textContent = isRegisterMode ? 'уже есть аккаунт?' : 'нет аккаунта?';
   authSwitch.textContent = isRegisterMode ? 'войти' : 'создать';
+  swapFade(brandTitle);
+  swapFade(authSwitchHint);
+  swapFade(submitLabel);
   clearError();
 });
 

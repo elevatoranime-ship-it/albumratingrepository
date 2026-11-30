@@ -21349,13 +21349,60 @@ ${suffix}`;
     toggleBtn.setAttribute("aria-label", willShow ? "\u0421\u043A\u0440\u044B\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C" : "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C");
     passwordInput.focus();
   });
+  var confirmH = 0;
+  var confirmEase = "height .45s var(--ge-ease), margin-bottom .45s var(--ge-ease)";
+  var swapFade = (el) => {
+    if (typeof el.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
+    }
+  };
+  function showConfirmField() {
+    window.clearTimeout(confirmH);
+    confirmField.style.cssText = "";
+    confirmField.hidden = false;
+    const end = confirmField.offsetHeight;
+    confirmField.style.overflow = "hidden";
+    confirmField.style.height = "0px";
+    confirmField.style.marginBottom = "0px";
+    void confirmField.offsetHeight;
+    confirmField.style.transition = confirmEase;
+    confirmField.style.height = `${end}px`;
+    confirmField.style.marginBottom = "18px";
+    confirmH = window.setTimeout(() => {
+      confirmField.style.cssText = "";
+    }, 520);
+  }
+  function hideConfirmField() {
+    window.clearTimeout(confirmH);
+    const start = confirmField.offsetHeight;
+    confirmField.style.overflow = "hidden";
+    confirmField.style.height = `${start}px`;
+    confirmField.style.marginBottom = "18px";
+    void confirmField.offsetHeight;
+    confirmField.style.transition = confirmEase;
+    confirmField.style.height = "0px";
+    confirmField.style.marginBottom = "0px";
+    confirmH = window.setTimeout(() => {
+      confirmField.hidden = true;
+      confirmField.style.cssText = "";
+    }, 520);
+  }
   authSwitch.addEventListener("click", () => {
     isRegisterMode = !isRegisterMode;
     brandTitle.textContent = isRegisterMode ? "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F" : "\u0412\u0445\u043E\u0434";
     submitLabel.textContent = isRegisterMode ? "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442" : "\u0412\u043E\u0439\u0442\u0438";
-    confirmField.hidden = !isRegisterMode;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      confirmField.hidden = !isRegisterMode;
+    } else if (isRegisterMode) {
+      showConfirmField();
+    } else {
+      hideConfirmField();
+    }
     authSwitchHint.textContent = isRegisterMode ? "\u0443\u0436\u0435 \u0435\u0441\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442?" : "\u043D\u0435\u0442 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430?";
     authSwitch.textContent = isRegisterMode ? "\u0432\u043E\u0439\u0442\u0438" : "\u0441\u043E\u0437\u0434\u0430\u0442\u044C";
+    swapFade(brandTitle);
+    swapFade(authSwitchHint);
+    swapFade(submitLabel);
     clearError();
   });
   loginForm.addEventListener("submit", (e) => {

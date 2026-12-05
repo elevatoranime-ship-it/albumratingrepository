@@ -4702,7 +4702,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   transition: letter-spacing 0.3s var(--ease-out);
 }
 .lp__brand:hover .lp__brand-name { letter-spacing: 0.005em; }
-.lp__brand-hl { color: var(--accent-strong); }
+.lp__brand-hl { color: var(--text); }
 .lp__login-link {
   padding: 8px 18px;
   border: 1px solid var(--line-strong);

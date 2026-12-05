@@ -115,6 +115,8 @@ body {
 .view--home {
   position: fixed; inset: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
   padding: 48px 28px 96px;
 }
 
@@ -320,7 +322,7 @@ body {
   border-radius: 12px;
   color: var(--text);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   outline: none;
   transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
@@ -1002,7 +1004,7 @@ body {
 }
 
 @media (max-height: 640px) {
-  body { overflow: auto; }
+  body { overflow-y: auto; overflow-x: hidden; }
   .stage { height: auto; min-height: 100dvh; padding: 48px 24px; }
 }
 
@@ -2562,7 +2564,7 @@ html.is-track-dragging { -webkit-user-select: none; user-select: none; }
    v8 — ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (вертикальные экраны)
    ========================================================================== */
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 body { -webkit-tap-highlight-color: transparent; }
 
 /* учёт «чёлки» и нижней панели (на десктопе env() = 0) */
@@ -4622,6 +4624,8 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   position: fixed;
   inset: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
   -webkit-overflow-scrolling: touch;
 }
 .lp { position: relative; }
@@ -4647,6 +4651,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 55;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4654,7 +4659,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 }
 .lp__brand {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
   padding: 0;
   border: 0;
@@ -4697,7 +4702,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   transition: letter-spacing 0.3s var(--ease-out);
 }
 .lp__brand:hover .lp__brand-name { letter-spacing: 0.005em; }
-.lp__brand-hl { color: var(--accent-strong); }
+.lp__brand-hl { color: var(--text); }
 .lp__login-link {
   padding: 8px 18px;
   border: 1px solid var(--line-strong);
@@ -5376,6 +5381,9 @@ button.lp-lyric:focus-visible { outline: 2px solid var(--accent); outline-offset
   100% { transform: translate3d(calc(var(--dx, 12px) * -0.6), calc(var(--dy, -32px) * 1.6), 0) rotate(var(--r, 0deg)); opacity: 0; }
 
 }
+
+/* высота секции дышит при смене аннотаций — бокс частиц от неё отвязан */
+#lp-notes .lp__fx { bottom: auto; height: 100dvh; }
 
 /* 04 · аннотации — редкие звёздные блики: мерцают на месте, уникальный слой */
 .lp__fx--spark i {

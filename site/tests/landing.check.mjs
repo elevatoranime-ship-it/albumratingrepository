@@ -65,9 +65,19 @@ const plain = prose.replace(/<[^>]+>/g, '');
 check('шапка: знак-эквалайзер с высотами баллов и вордмарк albumratings',
   ['class="lp__eq"', 'class="lp__brand-hl"'].every((s) => html.includes(s))
   && plain.includes('albumratings') && stylesCss.includes('lp-eq') && !html.includes('lp__star')
-  && appSource.includes('playbackRate'), true);
+  && appSource.includes('playbackRate')
+  && /\.lp__brand\s*\{[^}]*align-items:\s*baseline/.test(stylesCss), true);
+check('аннотации: фоновые частицы отвязаны от высоты секции',
+  /#lp-notes \.lp__fx\s*\{[^}]*height:\s*100dvh/.test(stylesCss), true);
 check('слово логотипа на странице ровно один раз', (plain.match(/albumratings/gi) ?? []).length, 1);
 check('пространство убрано из текста (осталось только в title)', (plain.match(/пространство/gi) ?? []).length, 0);
+check('мобайл: шапка залита фоном, зум и автозум полей заблокированы',
+  [/\.lp__nav\s*\{[^}]*background:\s*var\(--bg\)/.test(stylesCss),
+    /maximum-scale=1/.test(html) && /user-scalable=no/.test(html),
+    /touch-action:\s*manipulation/.test(stylesCss),
+    /\.field__input\s*\{[^}]*font-size:\s*16px/.test(stylesCss),
+    /\.view--landing\s*\{[^}]*overflow-x:\s*hidden/.test(stylesCss)
+      && /\.view--landing\s*\{[^}]*overscroll-behavior-x:\s*none/.test(stylesCss)].every(Boolean), true);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s))
   && [/\.lp__cue::after/, /\.lp__sec--hero\s*\{[^}]*z-index:\s*2/].every((re) => re.test(stylesCss))

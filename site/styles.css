@@ -4650,7 +4650,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px clamp(18px, 4vw, 44px);
+  padding: 18px clamp(18px, 4vw, 44px) 18px clamp(10px, 1.5vw, 18px);
 }
 .lp__brand {
   display: inline-flex;
@@ -5439,7 +5439,7 @@ button.lp-lyric:focus-visible { outline: 2px solid var(--accent); outline-offset
 
 /* телефон */
 @media (max-width: 760px) {
-  .lp__nav { padding: 14px 18px; }
+  .lp__nav { padding: 14px 18px 14px 12px; }
   .lp__brand-name { font-size: 18px; }
   .lp__eq { height: 19px; }
   .lp__eq i { width: 3.5px; }

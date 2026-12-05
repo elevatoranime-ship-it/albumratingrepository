@@ -61,9 +61,12 @@ check('стили: навигация и прогресс выше секций'
 check('плотный контент: полка, вкладки, пилюли, статистика',
   ['lp-shelf', 'lp-tabs', 'lp__pills', 'lp__stats'].every((s) => html.includes(s)), true);
 const prose = html.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="[^"]*"/g, '');
-check('шапка: серифный мастхед с золотой линией, звезда убрана',
-  html.includes('class="lp__brand-name"') && stylesCss.includes('lp-brand-rule') && !html.includes('lp__star'), true);
-check('слово на странице — ровно один раз (логотип)', (prose.match(/пространство/gi) ?? []).length, 1);
+const plain = prose.replace(/<[^>]+>/g, '');
+check('шапка: знак-эквалайзер с высотами баллов и вордмарк albumratings',
+  ['class="lp__eq"', 'class="lp__brand-hl"'].every((s) => html.includes(s))
+  && plain.includes('albumratings') && stylesCss.includes('lp-eq') && !html.includes('lp__star'), true);
+check('слово логотипа на странице ровно один раз', (plain.match(/albumratings/gi) ?? []).length, 1);
+check('пространство убрано из текста (осталось только в title)', (plain.match(/пространство/gi) ?? []).length, 0);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s))
   && [/\.lp__cue::after/, /\.lp__sec--hero\s*\{[^}]*z-index:\s*2/].every((re) => re.test(stylesCss))

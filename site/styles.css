@@ -4671,12 +4671,12 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__eq {
   display: inline-flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 19px;
+  gap: 3.5px;
+  height: 24px;
 }
 .lp__eq i {
   display: block;
-  width: 3.5px;
+  width: 4.5px;
   height: var(--h, 50%);
   border-radius: 2px;
   background: linear-gradient(180deg, var(--accent-strong), var(--accent));
@@ -4691,7 +4691,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 .lp__brand-name {
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 22px;
   letter-spacing: -0.015em;
   line-height: 1;
   color: var(--text);
@@ -5440,9 +5440,9 @@ button.lp-lyric:focus-visible { outline: 2px solid var(--accent); outline-offset
 /* телефон */
 @media (max-width: 760px) {
   .lp__nav { padding: 14px 18px; }
-  .lp__brand-name { font-size: 16px; }
-  .lp__eq { height: 16px; }
-  .lp__eq i { width: 3px; }
+  .lp__brand-name { font-size: 18px; }
+  .lp__eq { height: 19px; }
+  .lp__eq i { width: 3.5px; }
   .lp__cue { display: none; }
   .lp__sec { padding: 52px 20px; }
   .lp__inner--split { grid-template-columns: 1fr; gap: 30px; }

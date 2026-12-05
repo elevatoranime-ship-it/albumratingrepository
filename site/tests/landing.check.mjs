@@ -68,6 +68,11 @@ check('шапка: знак-эквалайзер с высотами балло�
   && appSource.includes('playbackRate'), true);
 check('слово логотипа на странице ровно один раз', (plain.match(/albumratings/gi) ?? []).length, 1);
 check('пространство убрано из текста (осталось только в title)', (plain.match(/пространство/gi) ?? []).length, 0);
+check('мобайл: шапка залита фоном, зум и автозум полей заблокированы',
+  [/\.lp__nav\s*\{[^}]*background:\s*var\(--bg\)/.test(stylesCss),
+    /maximum-scale=1/.test(html) && /user-scalable=no/.test(html),
+    /touch-action:\s*manipulation/.test(stylesCss),
+    /\.field__input\s*\{[^}]*font-size:\s*16px/.test(stylesCss)].every(Boolean), true);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s))
   && [/\.lp__cue::after/, /\.lp__sec--hero\s*\{[^}]*z-index:\s*2/].every((re) => re.test(stylesCss))

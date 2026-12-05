@@ -320,7 +320,7 @@ body {
   border-radius: 12px;
   color: var(--text);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   outline: none;
   transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
@@ -2562,7 +2562,7 @@ html.is-track-dragging { -webkit-user-select: none; user-select: none; }
    v8 — ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (вертикальные экраны)
    ========================================================================== */
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 body { -webkit-tap-highlight-color: transparent; }
 
 /* учёт «чёлки» и нижней панели (на десктопе env() = 0) */
@@ -4647,6 +4647,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 55;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: space-between;

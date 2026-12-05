@@ -4681,13 +4681,20 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   border-radius: 2px;
   background: linear-gradient(180deg, var(--accent-strong), var(--accent));
   transform-origin: 50% 100%;
-  animation: lp-eq 2.6s ease-in-out var(--d, 0s) infinite alternate;
+  animation: lp-eq var(--eq-t, 2.6s) ease-in-out var(--d, 0s) infinite alternate;
+  transition: --eq-t 0.45s var(--ge-ease);
 }
 @keyframes lp-eq {
   from { transform: scaleY(0.5); }
   to { transform: scaleY(1); }
 }
-.lp__brand:hover .lp__eq i { animation-duration: 1.2s; }
+@property --eq-t {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 2.6s;
+}
+.lp__eq i { --eq-t: 2.6s; }
+.lp__brand:hover .lp__eq i { --eq-t: 1.2s; }
 .lp__brand-name {
   font-family: var(--font-ui);
   font-weight: 600;
@@ -5069,8 +5076,8 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
   color: var(--text-dim);
 }
 .lp-mask:hover {
-  border-color: rgba(242, 207, 94, 0.5);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
   color: var(--text-dim);
 }
 .lp-mask:active { transform: scale(0.975); }

@@ -64,7 +64,8 @@ const prose = html.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="
 const plain = prose.replace(/<[^>]+>/g, '');
 check('шапка: знак-эквалайзер с высотами баллов и вордмарк albumratings',
   ['class="lp__eq"', 'class="lp__brand-hl"'].every((s) => html.includes(s))
-  && plain.includes('albumratings') && stylesCss.includes('lp-eq') && !html.includes('lp__star'), true);
+  && plain.includes('albumratings') && stylesCss.includes('lp-eq') && !html.includes('lp__star')
+  && appSource.includes('playbackRate'), true);
 check('слово логотипа на странице ровно один раз', (plain.match(/albumratings/gi) ?? []).length, 1);
 check('пространство убрано из текста (осталось только в title)', (plain.match(/пространство/gi) ?? []).length, 0);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',

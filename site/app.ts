@@ -1812,6 +1812,21 @@ logoutBtn.addEventListener('click', () => {
     });
   }
 
+  // эквалайзер в шапке: на наведении волна ускоряется через playbackRate —
+  // позиция столбиков не пересчитывается, поэтому и уход курсора без рывка
+  const brandBtn = lp.querySelector<HTMLButtonElement>('.lp__brand');
+  const eqBars = [...lp.querySelectorAll<HTMLElement>('.lp__eq i')];
+  type AnimatableBar = { getAnimations?: () => Animation[] };
+  const setEqRate = (rate: number): void => {
+    for (const bar of eqBars) {
+      const anims = (bar as AnimatableBar).getAnimations;
+      if (typeof anims !== 'function') continue;
+      for (const anim of anims.call(bar)) anim.playbackRate = rate;
+    }
+  };
+  brandBtn?.addEventListener('mouseenter', () => setEqRate(2.17));
+  brandBtn?.addEventListener('mouseleave', () => setEqRate(1));
+
   // спойлер на слайде оценок: баллы плавно уходят в *** и обратно
   const maskBtn = lp.querySelector<HTMLButtonElement>('.lp-mask');
   maskBtn?.addEventListener('click', () => {

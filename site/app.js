@@ -21528,6 +21528,17 @@ ${suffix}`;
         }, current ? 260 : 0);
       });
     }
+    const brandBtn = lp.querySelector(".lp__brand");
+    const eqBars = [...lp.querySelectorAll(".lp__eq i")];
+    const setEqRate = (rate) => {
+      for (const bar of eqBars) {
+        const anims = bar.getAnimations;
+        if (typeof anims !== "function") continue;
+        for (const anim of anims.call(bar)) anim.playbackRate = rate;
+      }
+    };
+    brandBtn?.addEventListener("mouseenter", () => setEqRate(2.17));
+    brandBtn?.addEventListener("mouseleave", () => setEqRate(1));
     const maskBtn = lp.querySelector(".lp-mask");
     maskBtn?.addEventListener("click", () => {
       const scoresDemo = maskBtn.closest(".lp__demo");

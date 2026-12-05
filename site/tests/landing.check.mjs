@@ -72,7 +72,9 @@ check('мобайл: шапка залита фоном, зум и автозу�
   [/\.lp__nav\s*\{[^}]*background:\s*var\(--bg\)/.test(stylesCss),
     /maximum-scale=1/.test(html) && /user-scalable=no/.test(html),
     /touch-action:\s*manipulation/.test(stylesCss),
-    /\.field__input\s*\{[^}]*font-size:\s*16px/.test(stylesCss)].every(Boolean), true);
+    /\.field__input\s*\{[^}]*font-size:\s*16px/.test(stylesCss),
+    /\.view--landing\s*\{[^}]*overflow-x:\s*hidden/.test(stylesCss)
+      && /\.view--landing\s*\{[^}]*overscroll-behavior-x:\s*none/.test(stylesCss)].every(Boolean), true);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s))
   && [/\.lp__cue::after/, /\.lp__sec--hero\s*\{[^}]*z-index:\s*2/].every((re) => re.test(stylesCss))

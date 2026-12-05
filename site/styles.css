@@ -4659,7 +4659,7 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
 }
 .lp__brand {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
   padding: 0;
   border: 0;
@@ -5381,6 +5381,9 @@ button.lp-lyric:focus-visible { outline: 2px solid var(--accent); outline-offset
   100% { transform: translate3d(calc(var(--dx, 12px) * -0.6), calc(var(--dy, -32px) * 1.6), 0) rotate(var(--r, 0deg)); opacity: 0; }
 
 }
+
+/* высота секции дышит при смене аннотаций — бокс частиц от неё отвязан */
+#lp-notes .lp__fx { bottom: auto; height: 100dvh; }
 
 /* 04 · аннотации — редкие звёздные блики: мерцают на месте, уникальный слой */
 .lp__fx--spark i {

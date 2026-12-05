@@ -65,7 +65,10 @@ const plain = prose.replace(/<[^>]+>/g, '');
 check('шапка: знак-эквалайзер с высотами баллов и вордмарк albumratings',
   ['class="lp__eq"', 'class="lp__brand-hl"'].every((s) => html.includes(s))
   && plain.includes('albumratings') && stylesCss.includes('lp-eq') && !html.includes('lp__star')
-  && appSource.includes('playbackRate'), true);
+  && appSource.includes('playbackRate')
+  && /\.lp__brand\s*\{[^}]*align-items:\s*baseline/.test(stylesCss), true);
+check('аннотации: фоновые частицы отвязаны от высоты секции',
+  /#lp-notes \.lp__fx\s*\{[^}]*height:\s*100dvh/.test(stylesCss), true);
 check('слово логотипа на странице ровно один раз', (plain.match(/albumratings/gi) ?? []).length, 1);
 check('пространство убрано из текста (осталось только в title)', (plain.match(/пространство/gi) ?? []).length, 0);
 check('мобайл: шапка залита фоном, зум и автозум полей заблокированы',

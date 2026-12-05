@@ -21084,7 +21084,7 @@ ${suffix}`;
     return el;
   };
   var card = q("#card");
-  var viewLogin = q("#view-login");
+  var viewLanding = q("#view-landing");
   var viewHome = q("#view-home");
   var viewAlbum = q("#view-album");
   var viewAdd = q("#view-add");
@@ -21349,13 +21349,60 @@ ${suffix}`;
     toggleBtn.setAttribute("aria-label", willShow ? "\u0421\u043A\u0440\u044B\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C" : "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0430\u0440\u043E\u043B\u044C");
     passwordInput.focus();
   });
+  var confirmH = 0;
+  var confirmEase = "height .45s var(--ge-ease), margin-bottom .45s var(--ge-ease)";
+  var swapFade = (el) => {
+    if (typeof el.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
+    }
+  };
+  function showConfirmField() {
+    window.clearTimeout(confirmH);
+    confirmField.style.cssText = "";
+    confirmField.hidden = false;
+    const end = confirmField.offsetHeight;
+    confirmField.style.overflow = "hidden";
+    confirmField.style.height = "0px";
+    confirmField.style.marginBottom = "0px";
+    void confirmField.offsetHeight;
+    confirmField.style.transition = confirmEase;
+    confirmField.style.height = `${end}px`;
+    confirmField.style.marginBottom = "18px";
+    confirmH = window.setTimeout(() => {
+      confirmField.style.cssText = "";
+    }, 520);
+  }
+  function hideConfirmField() {
+    window.clearTimeout(confirmH);
+    const start = confirmField.offsetHeight;
+    confirmField.style.overflow = "hidden";
+    confirmField.style.height = `${start}px`;
+    confirmField.style.marginBottom = "18px";
+    void confirmField.offsetHeight;
+    confirmField.style.transition = confirmEase;
+    confirmField.style.height = "0px";
+    confirmField.style.marginBottom = "0px";
+    confirmH = window.setTimeout(() => {
+      confirmField.hidden = true;
+      confirmField.style.cssText = "";
+    }, 520);
+  }
   authSwitch.addEventListener("click", () => {
     isRegisterMode = !isRegisterMode;
     brandTitle.textContent = isRegisterMode ? "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F" : "\u0412\u0445\u043E\u0434";
     submitLabel.textContent = isRegisterMode ? "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442" : "\u0412\u043E\u0439\u0442\u0438";
-    confirmField.hidden = !isRegisterMode;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      confirmField.hidden = !isRegisterMode;
+    } else if (isRegisterMode) {
+      showConfirmField();
+    } else {
+      hideConfirmField();
+    }
     authSwitchHint.textContent = isRegisterMode ? "\u0443\u0436\u0435 \u0435\u0441\u0442\u044C \u0430\u043A\u043A\u0430\u0443\u043D\u0442?" : "\u043D\u0435\u0442 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430?";
     authSwitch.textContent = isRegisterMode ? "\u0432\u043E\u0439\u0442\u0438" : "\u0441\u043E\u0437\u0434\u0430\u0442\u044C";
+    swapFade(brandTitle);
+    swapFade(authSwitchHint);
+    swapFade(submitLabel);
     clearError();
   });
   loginForm.addEventListener("submit", (e) => {
@@ -21408,7 +21455,7 @@ ${suffix}`;
     success.classList.add("is-visible");
     await sleep3(1350);
     success.classList.remove("is-visible");
-    await queueNav(() => swapTo(viewLogin, viewHome, () => {
+    await queueNav(() => swapTo(viewLanding, viewHome, () => {
       viewHome.scrollTop = 0;
       moveSegThumb();
     }));
@@ -21431,7 +21478,8 @@ ${suffix}`;
       await queueNav(async () => {
         viewStack.length = 0;
         viewStack.push({ view: "home" });
-        await swapTo(viewHome, viewLogin);
+        await swapTo(viewHome, viewLanding);
+        viewLanding.scrollTop = 0;
       });
       viewHome.querySelectorAll(".album").forEach((el) => {
         el.classList.add("reveal");
@@ -21442,6 +21490,112 @@ ${suffix}`;
       card.classList.add("enter");
     })();
   });
+  (() => {
+    const lp = q("#lp");
+    if (!lp) return;
+    const progress = q("#lp-progress");
+    const onScroll = () => {
+      if (!progress) return;
+      const max = lp.scrollHeight - lp.clientHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, lp.scrollTop / max) : 0})`;
+    };
+    lp.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    for (const btn of document.querySelectorAll("[data-lp-scroll]")) {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.lpScroll ?? "");
+        target?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      });
+    }
+    const tabBtns = [...lp.querySelectorAll(".lp-tabs__btn")];
+    const rankSets = [...lp.querySelectorAll(".lp-rank__set")];
+    let setSwapTimer = 0;
+    for (const btn of tabBtns) {
+      btn.addEventListener("click", () => {
+        const next = rankSets.find((set) => set.dataset.set === btn.dataset.set);
+        const current = rankSets.find((set) => set.classList.contains("is-active"));
+        if (!next || next === current) return;
+        for (const b of tabBtns) {
+          const on = b === btn;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        window.clearTimeout(setSwapTimer);
+        if (current) current.classList.add("is-leaving");
+        setSwapTimer = window.setTimeout(() => {
+          for (const set of rankSets) set.classList.remove("is-active", "is-leaving");
+          next.classList.add("is-active");
+        }, current ? 260 : 0);
+      });
+    }
+    const brandBtn = lp.querySelector(".lp__brand");
+    const eqBars = [...lp.querySelectorAll(".lp__eq i")];
+    const setEqRate = (rate) => {
+      for (const bar of eqBars) {
+        const anims = bar.getAnimations;
+        if (typeof anims !== "function") continue;
+        for (const anim of anims.call(bar)) anim.playbackRate = rate;
+      }
+    };
+    brandBtn?.addEventListener("mouseenter", () => setEqRate(2.17));
+    brandBtn?.addEventListener("mouseleave", () => setEqRate(1));
+    const maskBtn = lp.querySelector(".lp-mask");
+    maskBtn?.addEventListener("click", () => {
+      const scoresDemo = maskBtn.closest(".lp__demo");
+      if (!scoresDemo) return;
+      const spoiled = scoresDemo.classList.toggle("is-spoiled");
+      maskBtn.setAttribute("aria-pressed", String(spoiled));
+      for (const row of scoresDemo.querySelectorAll(".lp-track")) {
+        row.querySelector(".lp-track__val")?.setAttribute("aria-hidden", String(spoiled));
+        row.querySelector(".lp-track__mask")?.setAttribute("aria-hidden", String(!spoiled));
+      }
+    });
+    const annLines = [...lp.querySelectorAll(".lp-lyric[data-ann]")];
+    const annItems = [...lp.querySelectorAll(".lp-ann-item")];
+    const annBox = lp.querySelector(".lp-anns");
+    let annH = 0;
+    for (const line of annLines) {
+      line.addEventListener("click", () => {
+        const prev = annItems.find((i) => i.classList.contains("is-active"));
+        const next = annItems.find((i) => i.dataset.ann === line.dataset.ann);
+        for (const l of annLines) l.classList.toggle("is-hl", l === line);
+        if (!next || prev === next) return;
+        const start = annBox ? annBox.offsetHeight : 0;
+        prev?.classList.remove("is-active");
+        next.classList.add("is-active");
+        if (annBox) {
+          const end = annBox.offsetHeight;
+          annBox.style.height = `${start}px`;
+          void annBox.offsetHeight;
+          annBox.style.height = `${end}px`;
+          window.clearTimeout(annH);
+          annH = window.setTimeout(() => {
+            annBox.style.height = "";
+          }, 520);
+        }
+      });
+    }
+    const secs = [...lp.querySelectorAll(".lp__sec")];
+    const playCardEnter = () => {
+      card.classList.remove("enter");
+      void card.offsetWidth;
+      card.classList.add("enter");
+    };
+    if ("IntersectionObserver" in window) {
+      lp.classList.add("is-anim");
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          if (entry.target.id === "lp-enter") playCardEnter();
+          io.unobserve(entry.target);
+        }
+      }, { threshold: 0.35 });
+      for (const sec of secs) io.observe(sec);
+    } else {
+      for (const sec of secs) sec.classList.add("is-in");
+    }
+  })();
   function moveSegThumb() {
     const btn = homeMode === "album" ? segAlbums : segSingles;
     if (!btn.offsetWidth) return;
@@ -27363,8 +27517,8 @@ ${suffix}`;
   function showHomeDirect() {
     homeTitle.textContent = currentUser?.username ?? "\u0413\u043E\u0441\u0442\u044C";
     setAvatarEl(homeAvatar, currentUser);
-    viewLogin.classList.remove("is-visible");
-    viewLogin.style.display = "none";
+    viewLanding.classList.remove("is-visible");
+    viewLanding.style.display = "none";
     viewHome.style.display = "";
     viewHome.classList.add("is-visible");
     renderAlbums();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <title>Пространство · альбомы и синглы</title>
-  <link rel="stylesheet" href="styles.css?v=74" />
+  <link rel="stylesheet" href="styles.css?v=78" />
 </head>
 <body>
 
@@ -20,8 +20,275 @@
   <main class="stage">
 
     <!-- ===== ЭКРАН ВХОДА ===== -->
-    <section class="view view--login is-visible" id="view-login" aria-label="Вход">
-      <div class="card" id="card">
+    <section class="view view--landing is-visible" id="view-landing" aria-label="Пространство — обзор">
+    <div class="lp" id="lp">
+      <div class="lp__progress" aria-hidden="true"><i id="lp-progress"></i></div>
+
+      <header class="lp__nav">
+        <button class="lp__brand" type="button" data-lp-scroll="lp-hero" aria-label="Наверх">
+          <span class="lp__eq" aria-hidden="true">
+            <i style="--h:78%;--d:0s"></i>
+            <i style="--h:64%;--d:.16s"></i>
+            <i style="--h:91%;--d:.32s"></i>
+            <i style="--h:55%;--d:.48s"></i>
+            <i style="--h:83%;--d:.64s"></i>
+          </span>
+          <span class="lp__brand-name">album<span class="lp__brand-hl">ratings</span></span>
+        </button>
+        <button class="lp__login-link" type="button" data-lp-scroll="lp-enter">Войти</button>
+      </header>
+
+      <!-- 1 · герой -->
+      <section class="lp__sec lp__sec--hero" id="lp-hero" aria-label="О сайте">
+        <div class="lp__particles" aria-hidden="true">
+          <span class="lp__p" style="--x:8%;--y:30%;--s:2px;--o:.26;--dx:14px;--dy:-52px;--t:36s;--d:-2s"></span>
+          <span class="lp__p" style="--x:17%;--y:64%;--s:1.5px;--o:.2;--dx:-10px;--dy:-40px;--t:44s;--d:-9s"></span>
+          <span class="lp__p" style="--x:26%;--y:18%;--s:2.5px;--o:.3;--dx:18px;--dy:-64px;--t:40s;--d:-14s"></span>
+          <span class="lp__p" style="--x:34%;--y:76%;--s:2px;--o:.22;--dx:-14px;--dy:-48px;--t:48s;--d:-6s"></span>
+          <span class="lp__p" style="--x:43%;--y:40%;--s:1.5px;--o:.18;--dx:8px;--dy:-36px;--t:42s;--d:-22s"></span>
+          <span class="lp__p" style="--x:52%;--y:12%;--s:2px;--o:.28;--dx:-16px;--dy:-56px;--t:38s;--d:-11s"></span>
+          <span class="lp__p" style="--x:58%;--y:68%;--s:2.5px;--o:.24;--dx:12px;--dy:-44px;--t:46s;--d:-30s"></span>
+          <span class="lp__p" style="--x:66%;--y:34%;--s:1.5px;--o:.2;--dx:-8px;--dy:-60px;--t:41s;--d:-4s"></span>
+          <span class="lp__p" style="--x:73%;--y:82%;--s:2px;--o:.26;--dx:16px;--dy:-50px;--t:45s;--d:-18s"></span>
+          <span class="lp__p" style="--x:81%;--y:22%;--s:2px;--o:.3;--dx:-12px;--dy:-66px;--t:37s;--d:-26s"></span>
+          <span class="lp__p" style="--x:88%;--y:56%;--s:1.5px;--o:.2;--dx:10px;--dy:-42px;--t:47s;--d:-8s"></span>
+          <span class="lp__p" style="--x:93%;--y:38%;--s:2.5px;--o:.24;--dx:-18px;--dy:-54px;--t:43s;--d:-15s"></span>
+          <span class="lp__p" style="--x:12%;--y:88%;--s:2px;--o:.22;--dx:12px;--dy:-38px;--t:49s;--d:-33s"></span>
+          <span class="lp__p" style="--x:70%;--y:8%;--s:1.5px;--o:.18;--dx:-6px;--dy:-46px;--t:39s;--d:-20s"></span>
+          <span class="lp__p lp__p--fire" style="--x:22%;--y:46%;--s:3.5px;--o:.7;--dx:22px;--dy:-70px;--t:32s;--d:-5s"></span>
+          <span class="lp__p lp__p--fire" style="--x:47%;--y:84%;--s:3px;--o:.6;--dx:-20px;--dy:-64px;--t:35s;--d:-17s"></span>
+          <span class="lp__p lp__p--fire" style="--x:63%;--y:52%;--s:4px;--o:.75;--dx:18px;--dy:-76px;--t:30s;--d:-24s"></span>
+          <span class="lp__p lp__p--fire" style="--x:86%;--y:70%;--s:3px;--o:.6;--dx:-24px;--dy:-58px;--t:34s;--d:-12s"></span>
+        </div>
+        <div class="lp__inner">
+          <p class="lp__eyebrow lp__up" style="--d:.05s">альбомы · оценки · рейтинги</p>
+          <h1 class="lp__title lp__up" style="--d:.16s">Один альбом — два<br />взгляда</h1>
+          <p class="lp__lead lp__up" style="--d:.3s">Общая коллекция релизов, баллы от 0 до 10 и рейтинги из подтверждённых оценок.</p>
+          <div class="lp__actions lp__up" style="--d:.44s">
+            <button class="btn" type="button" data-lp-scroll="lp-enter">Войти</button>
+            <button class="lp__ghost" type="button" data-lp-scroll="lp-collection">Что внутри</button>
+          </div>
+          <div class="lp__stats lp__up" style="--d:.58s" aria-hidden="true">
+            <div class="lp__stat"><b>2</b><span>голоса за балл</span></div>
+            <div class="lp__stat"><b>0–10</b><span>шкала оценок</span></div>
+            <div class="lp__stat"><b>4</b><span>вида рейтингов</span></div>
+          </div>
+        </div>
+        <div class="lp__cue" aria-hidden="true"><i>листайте</i><span></span></div>
+      </section>
+
+      <!-- 2 · коллекция -->
+      <section class="lp__sec" id="lp-collection" aria-label="Коллекция">
+        <div class="lp__fx lp__fx--dust" aria-hidden="true">
+          <span class="lp__p" style="--x:6%;--y:24%;--s:2px;--o:.2;--dx:-20px;--dy:-44px;--t:54s;--d:-4s"></span>
+          <span class="lp__p" style="--x:15%;--y:70%;--s:1.5px;--o:.16;--dx:-14px;--dy:-36px;--t:62s;--d:-16s"></span>
+          <span class="lp__p" style="--x:24%;--y:40%;--s:2.5px;--o:.24;--dx:-24px;--dy:-52px;--t:50s;--d:-28s"></span>
+          <span class="lp__p" style="--x:35%;--y:84%;--s:1.5px;--o:.15;--dx:-12px;--dy:-40px;--t:66s;--d:-9s"></span>
+          <span class="lp__p" style="--x:48%;--y:16%;--s:2px;--o:.22;--dx:-18px;--dy:-48px;--t:56s;--d:-22s"></span>
+          <span class="lp__p" style="--x:59%;--y:58%;--s:2px;--o:.18;--dx:-22px;--dy:-42px;--t:58s;--d:-35s"></span>
+          <span class="lp__p" style="--x:71%;--y:32%;--s:1.5px;--o:.2;--dx:-16px;--dy:-56px;--t:52s;--d:-12s"></span>
+          <span class="lp__p" style="--x:83%;--y:76%;--s:2.5px;--o:.24;--dx:-26px;--dy:-46px;--t:48s;--d:-40s"></span>
+          <span class="lp__p" style="--x:91%;--y:44%;--s:1.5px;--o:.16;--dx:-10px;--dy:-38px;--t:64s;--d:-6s"></span>
+          <span class="lp__p" style="--x:41%;--y:56%;--s:2px;--o:.2;--dx:-19px;--dy:-50px;--t:60s;--d:-31s"></span>
+        </div>
+        <div class="lp__inner lp__inner--split">
+          <div class="lp__copy">
+            <p class="lp__rubric lp__up">01 · Коллекция</p>
+            <h2 class="lp__h2 lp__up" style="--d:.08s">Ваши пластинки</h2>
+            <p class="lp__text lp__up" style="--d:.16s">Альбомы и синглы с обложками, годами и средним баллом. Добавляете вдвоём — коллекция общая, как и впечатления.</p>
+          </div>
+          <div class="lp__demo lp__up" style="--d:.22s" aria-hidden="true">
+            <div class="lp-shelf">
+              <div class="lp-shelf__head"><span>Недавно добавлено</span><em>6 релизов</em></div>
+              <div class="lp-shelf__grid">
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/music.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>MUSIC</b><i>Playboi Carti</i></span><em>8.6</em></figcaption></figure>
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/blonde.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>Blonde</b><i>Frank Ocean</i></span><em>7.9</em></figcaption></figure>
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/chromakopia.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>CHROMAKOPIA</b><i>Tyler, The Creator</i></span><em>9.1</em></figcaption></figure>
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/gnx.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>GNX</b><i>Kendrick Lamar</i></span><em>8.2</em></figcaption></figure>
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/afterlyfe.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>AftërLyfe</b><i>Yeat</i></span><em>7.4</em></figcaption></figure>
+                <figure class="lp-shelf__item"><img class="lp-cover" src="covers/hurry-up-tomorrow.jpg" alt="" loading="lazy" width="320" height="320" />
+                  <figcaption><span class="lp-shelf__meta"><b>Hurry Up Tomorrow</b><i>The Weeknd</i></span><em>9.4</em></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · оценки -->
+      <section class="lp__sec lp__sec--scores" id="lp-scores" aria-label="Оценки">
+        <div class="lp__fx lp__fx--streak" aria-hidden="true">
+          <i class="lp__streak" style="--x:4%;--y:16%;--w:46px;--dx:44vw;--o:.4;--t:11s;--d:-1s"></i>
+          <i class="lp__streak" style="--x:12%;--y:34%;--w:30px;--dx:36vw;--o:.3;--t:13s;--d:-6s"></i>
+          <i class="lp__streak" style="--x:48%;--y:22%;--w:56px;--dx:46vw;--o:.45;--t:10s;--d:-3s"></i>
+          <i class="lp__streak" style="--x:60%;--y:50%;--w:34px;--dx:38vw;--o:.3;--t:14s;--d:-9s"></i>
+          <i class="lp__streak" style="--x:6%;--y:64%;--w:40px;--dx:42vw;--o:.35;--t:12s;--d:-5s"></i>
+          <i class="lp__streak" style="--x:70%;--y:76%;--w:48px;--dx:44vw;--o:.4;--t:11.5s;--d:-7s"></i>
+          <i class="lp__streak" style="--x:34%;--y:88%;--w:26px;--dx:34vw;--o:.25;--t:15s;--d:-11s"></i>
+          <i class="lp__streak" style="--x:84%;--y:40%;--w:38px;--dx:40vw;--o:.3;--t:12.5s;--d:-4s"></i>
+        </div>
+        <div class="lp__inner lp__inner--split">
+          <div class="lp__copy">
+            <p class="lp__rubric lp__up">02 · Оценки</p>
+            <h2 class="lp__h2 lp__up" style="--d:.08s">Балл за каждым треком</h2>
+            <p class="lp__text lp__up" style="--d:.16s">Открываете альбом и ставите баллы его трекам — слайдером или числом, от 0 до 10. Итог появляется, когда балл подтвердили оба.</p>
+          </div>
+          <div class="lp__demo lp__up" style="--d:.22s">
+            <div class="lp-track"><i class="lp-track__num">01</i><span class="lp-track__name">первый</span>
+              <span class="lp-track__rail"><b style="--w:.78"></b></span><em><i class="lp-track__val">7.8</i><i class="lp-track__mask" aria-hidden="true">***</i></em></div>
+            <div class="lp-track"><i class="lp-track__num">02</i><span class="lp-track__name">второй</span>
+              <span class="lp-track__rail"><b style="--w:.64"></b></span><em><i class="lp-track__val">6.4</i><i class="lp-track__mask" aria-hidden="true">***</i></em></div>
+            <div class="lp-track"><i class="lp-track__num">03</i><span class="lp-track__name">третий</span>
+              <span class="lp-track__rail"><b style="--w:.91"></b></span><em><i class="lp-track__val">9.1</i><i class="lp-track__mask" aria-hidden="true">***</i></em></div>
+            <div class="lp-track"><i class="lp-track__num">04</i><span class="lp-track__name">четвёртый</span>
+              <span class="lp-track__rail"><b style="--w:.55"></b></span><em><i class="lp-track__val">5.5</i><i class="lp-track__mask" aria-hidden="true">***</i></em></div>
+            <div class="lp-track"><i class="lp-track__num">05</i><span class="lp-track__name">пятый</span>
+              <span class="lp-track__rail"><b style="--w:.83"></b></span><em><i class="lp-track__val">8.3</i><i class="lp-track__mask" aria-hidden="true">***</i></em></div>
+            <div class="lp-confirm"><span class="lp-who" aria-hidden="true"><i></i><i></i></span><span>подтверждено обоими</span></div>
+            <button class="lp-mask" type="button" aria-pressed="false"><b>***</b><span>оценку можно скрыть спойлером</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · рейтинги -->
+      <section class="lp__sec" id="lp-charts" aria-label="Рейтинги">
+        <div class="lp__fx lp__fx--rise" aria-hidden="true">
+          <b class="lp__rise-p" style="--x:8%;--y:94%;--s:3px;--o:.4;--dy:-420px;--t:11s;--d:-2s"></b>
+          <b class="lp__rise-p" style="--x:18%;--y:97%;--s:2px;--o:.3;--dy:-480px;--t:13s;--d:-7s"></b>
+          <b class="lp__rise-p" style="--x:30%;--y:93%;--s:4px;--o:.5;--dy:-440px;--t:10s;--d:-4s"></b>
+          <b class="lp__rise-p" style="--x:44%;--y:96%;--s:2px;--o:.3;--dy:-500px;--t:14s;--d:-11s"></b>
+          <b class="lp__rise-p" style="--x:56%;--y:94%;--s:3px;--o:.45;--dy:-430px;--t:11.5s;--d:-6s"></b>
+          <b class="lp__rise-p" style="--x:68%;--y:97%;--s:2px;--o:.3;--dy:-470px;--t:12.5s;--d:-9s"></b>
+          <b class="lp__rise-p" style="--x:79%;--y:93%;--s:4px;--o:.5;--dy:-450px;--t:10.5s;--d:-3s"></b>
+          <b class="lp__rise-p" style="--x:90%;--y:96%;--s:2.5px;--o:.35;--dy:-490px;--t:13.5s;--d:-13s"></b>
+          <b class="lp__rise-p" style="--x:50%;--y:98%;--s:2px;--o:.3;--dy:-520px;--t:15s;--d:-8s"></b>
+          <b class="lp__rise-p" style="--x:24%;--y:95%;--s:3px;--o:.4;--dy:-460px;--t:12s;--d:-15s"></b>
+        </div>
+        <div class="lp__inner lp__inner--split">
+          <div class="lp__copy">
+            <p class="lp__rubric lp__up">03 · Рейтинги</p>
+            <h2 class="lp__h2 lp__up" style="--d:.08s">Честный чарт</h2>
+            <p class="lp__text lp__up" style="--d:.16s">Альбомы, артисты, синглы и треки — только из подтверждённых оценок, без случайных баллов.</p>
+          </div>
+          <div class="lp__demo lp__up" style="--d:.22s">
+            <div class="lp-tabs" role="group" aria-label="Вид рейтинга">
+              <button type="button" class="lp-tabs__btn is-on" data-set="albums" aria-pressed="true">Альбомы</button>
+              <button type="button" class="lp-tabs__btn" data-set="artists" aria-pressed="false">Артисты</button>
+              <button type="button" class="lp-tabs__btn" data-set="singles" aria-pressed="false">Синглы</button>
+              <button type="button" class="lp-tabs__btn" data-set="tracks" aria-pressed="false">Треки</button>
+            </div>
+            <div class="lp-rank">
+              <div class="lp-rank__set is-active" data-set="albums">
+                <div class="lp-rank__row" style="--w:.94;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Hurry Up Tomorrow</b><i>The Weeknd</i></span><strong class="lp-rank__score">9.4</strong></div>
+                <div class="lp-rank__row" style="--w:.91;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>CHROMAKOPIA</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">9.1</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>MUSIC</b><i>Playboi Carti</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.82;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>GNX</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">8.2</strong></div>
+                <div class="lp-rank__row" style="--w:.74;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>AftërLyfe</b><i>Yeat</i></span><strong class="lp-rank__score">7.4</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="artists">
+                <div class="lp-rank__row" style="--w:.93;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Kendrick Lamar</b></span><strong class="lp-rank__score">9.3</strong></div>
+                <div class="lp-rank__row" style="--w:.90;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>The Weeknd</b></span><strong class="lp-rank__score">9.0</strong></div>
+                <div class="lp-rank__row" style="--w:.89;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>Tyler, The Creator</b></span><strong class="lp-rank__score">8.9</strong></div>
+                <div class="lp-rank__row" style="--w:.85;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Playboi Carti</b></span><strong class="lp-rank__score">8.5</strong></div>
+                <div class="lp-rank__row" style="--w:.76;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Yeat</b></span><strong class="lp-rank__score">7.6</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="singles">
+                <div class="lp-rank__row" style="--w:.92;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>Not Like Us</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">9.2</strong></div>
+                <div class="lp-rank__row" style="--w:.88;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>One Of The Girls</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.8</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>St. Chroma</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.83;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Evil J0RDAN</b><i>Playboi Carti</i></span><strong class="lp-rank__score">8.3</strong></div>
+                <div class="lp-rank__row" style="--w:.81;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Die For You</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.1</strong></div>
+              </div>
+              <div class="lp-rank__set" data-set="tracks">
+                <div class="lp-rank__row" style="--w:.93;--rd:.05s"><i class="lp-rank__pos">1</i><span class="lp-rank__name"><b>N95</b><i>Kendrick Lamar</i></span><strong class="lp-rank__score">9.3</strong></div>
+                <div class="lp-rank__row" style="--w:.90;--rd:.14s"><i class="lp-rank__pos">2</i><span class="lp-rank__name"><b>Stop Breathing</b><i>Playboi Carti</i></span><strong class="lp-rank__score">9.0</strong></div>
+                <div class="lp-rank__row" style="--w:.89;--rd:.23s"><i class="lp-rank__pos">3</i><span class="lp-rank__name"><b>See You Again</b><i>Tyler, The Creator</i></span><strong class="lp-rank__score">8.9</strong></div>
+                <div class="lp-rank__row" style="--w:.86;--rd:.32s"><i class="lp-rank__pos">4</i><span class="lp-rank__name"><b>Blinding Lights</b><i>The Weeknd</i></span><strong class="lp-rank__score">8.6</strong></div>
+                <div class="lp-rank__row" style="--w:.83;--rd:.41s"><i class="lp-rank__pos">5</i><span class="lp-rank__name"><b>Monëy So Big</b><i>Yeat</i></span><strong class="lp-rank__score">8.3</strong></div>
+              </div>
+            </div>
+            <p class="lp-note">пересчитывается после каждого подтверждения</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · аннотации -->
+      <section class="lp__sec" id="lp-notes" aria-label="Аннотации">
+        <div class="lp__fx lp__fx--glyphs" aria-hidden="true">
+          <span class="lp__glyph" style="--x:8%;--y:26%;--fs:52px;--r:-9deg;--o:.1;--dx:16px;--dy:-34px;--t:44s;--d:-5s">«</span>
+          <span class="lp__glyph" style="--x:76%;--y:18%;--fs:40px;--r:7deg;--o:.09;--dx:-14px;--dy:-30px;--t:50s;--d:-17s">»</span>
+          <span class="lp__glyph" style="--x:88%;--y:56%;--fs:46px;--r:-5deg;--o:.1;--dx:-18px;--dy:-40px;--t:46s;--d:-9s">…</span>
+          <span class="lp__glyph" style="--x:16%;--y:74%;--fs:34px;--r:11deg;--o:.08;--dx:12px;--dy:-28px;--t:54s;--d:-24s">«</span>
+          <span class="lp__glyph" style="--x:58%;--y:82%;--fs:42px;--r:-12deg;--o:.09;--dx:-10px;--dy:-36px;--t:48s;--d:-13s">»</span>
+          <span class="lp__glyph" style="--x:34%;--y:12%;--fs:30px;--r:6deg;--o:.08;--dx:14px;--dy:-26px;--t:56s;--d:-31s">…</span>
+          <span class="lp__glyph" style="--x:66%;--y:64%;--fs:36px;--r:-7deg;--o:.1;--dx:-16px;--dy:-32px;--t:42s;--d:-2s">«</span>
+        </div>
+        <div class="lp__fx lp__fx--spark" aria-hidden="true">
+          <i style="--x:8%;--y:18%;--s:5px;--o:.85;--t:5.5s;--d:-1s"></i>
+          <i style="--x:22%;--y:64%;--s:4px;--o:.7;--t:6.5s;--d:-3.5s"></i>
+          <i style="--x:36%;--y:28%;--s:6px;--o:.9;--t:5s;--d:-2.2s"></i>
+          <i style="--x:47%;--y:78%;--s:4px;--o:.65;--t:7s;--d:-4.8s"></i>
+          <i style="--x:58%;--y:12%;--s:5px;--o:.8;--t:6s;--d:-.6s"></i>
+          <i style="--x:70%;--y:52%;--s:4px;--o:.7;--t:5.8s;--d:-3s"></i>
+          <i style="--x:82%;--y:24%;--s:6px;--o:.85;--t:6.8s;--d:-5.4s"></i>
+          <i style="--x:91%;--y:70%;--s:4px;--o:.6;--t:5.2s;--d:-1.8s"></i>
+          <i style="--x:15%;--y:88%;--s:5px;--o:.75;--t:6.2s;--d:-4.2s"></i>
+          <i style="--x:64%;--y:88%;--s:4px;--o:.7;--t:5.6s;--d:-2.7s"></i>
+        </div>
+        <div class="lp__inner lp__inner--split">
+          <div class="lp__copy">
+            <p class="lp__rubric lp__up">04 · Аннотации</p>
+            <h2 class="lp__h2 lp__up" style="--d:.08s">Смысл между строк</h2>
+            <p class="lp__text lp__up" style="--d:.16s">Тексты Genius, подсветка строк и аннотации — прямо в карточке трека, со ссылкой на источник.</p>
+          </div>
+          <div class="lp__demo lp__up" style="--d:.22s">
+            <p class="lp-genius">текст песни</p>
+            <div class="lp-lyr">
+              <p class="lp-lyric">Она меня хочет и она шарит</p>
+              <button type="button" class="lp-lyric is-hl" data-ann="1">Что я самый модный (Хочет)<i class="lp-lyric__n">1</i></button>
+              <p class="lp-lyric">Кидаю деньги в сауне (А)</p>
+              <button type="button" class="lp-lyric" data-ann="2">Здесь спит город, здесь живём мы<i class="lp-lyric__n">2</i></button>
+              <p class="lp-lyric">Фонари гаснут один за другим</p>
+            </div>
+            <p class="lp-hint">строки с номером открываются по клику</p>
+            <div class="lp-anns">
+              <article class="lp-ann-item is-active" data-ann="1">
+                <header class="lp-ann-item__head"><img class="lp-ann-ava" src="https://images.genius.com/avatars/medium/2d3481d3da66dc13d81876c0016f6f47" alt="" width="22" height="22" loading="lazy" /><b>ex-kiss</b></header>
+                <p>Аллюзия на трек «The Next Episode» — семпл узнаётся с первого такта.</p>
+                <a class="lp-ann-item__link" href="https://genius.com" target="_blank" rel="noopener">открыть на Genius ↗</a>
+              </article>
+              <article class="lp-ann-item" data-ann="2">
+                <header class="lp-ann-item__head"><img class="lp-ann-ava" src="https://images.genius.com/c6a0eff8a20730d1f66a1580c2a631b1.300x300x1.jpg" alt="" width="22" height="22" loading="lazy" /><b>thirtysix</b></header>
+                <p>Кадр из клипа повторяет обложку альбома — город ночью сквозь весь релиз.</p>
+                <img class="lp-ann-item__pic" src="covers/gnx.jpg" alt="" width="300" height="300" loading="lazy" />
+                <a class="lp-ann-item__link" href="https://genius.com" target="_blank" rel="noopener">открыть на Genius ↗</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · вход -->
+      <section class="lp__sec lp__sec--enter" id="lp-enter" aria-label="Вход">
+        <div class="lp__fx lp__fx--embers" aria-hidden="true">
+          <span class="lp__p lp__p--ember" style="--x:14%;--y:64%;--s:3.5px;--o:.6;--dx:26px;--dy:-74px;--t:38s;--d:-6s"></span>
+          <span class="lp__p lp__p--ember" style="--x:50%;--y:80%;--s:3px;--o:.5;--dx:-24px;--dy:-66px;--t:42s;--d:-19s"></span>
+          <span class="lp__p lp__p--ember" style="--x:84%;--y:58%;--s:4px;--o:.65;--dx:20px;--dy:-80px;--t:36s;--d:-27s"></span>
+        </div>
+        <div class="lp__inner lp__inner--enter">
+          <div class="lp__copy lp__copy--center">
+            <p class="lp__rubric lp__up">05 · Вход</p>
+            <h2 class="lp__h2 lp__up" style="--d:.08s">С возвращением</h2>
+            <p class="lp__text lp__up" style="--d:.16s">Почта и пароль — и вы внутри.</p>
+            <div class="lp__pills lp__up" style="--d:.26s" aria-hidden="true">
+              <span>без рекламы</span><span>без алгоритмов</span>
+            </div>
+          </div>
+          <div class="card" id="card">
 
         <header class="brand reveal">
           <svg class="brand__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -91,7 +358,7 @@
 
         <footer class="foot reveal">
           <span class="foot__line"></span>
-          <span class="foot__text">закрытое пространство</span>
+          <span class="foot__text">ваша коллекция начинается здесь</span>
           <span class="foot__line"></span>
         </footer>
 
@@ -104,7 +371,10 @@
           </svg>
         </div>
       </div>
-    </section>
+        </div>
+      </section>
+    </div>
+  </section>
 
     <!-- ===== ОСНОВНАЯ СТРАНИЦА ===== -->
     <section class="view view--home" id="view-home" aria-label="Главная страница">
@@ -1049,6 +1319,6 @@
   </div>
 
   <script src="config.js?v=72"></script>
-  <script src="app.js?v=74"></script>
+  <script src="app.js?v=79"></script>
 </body>
 </html>

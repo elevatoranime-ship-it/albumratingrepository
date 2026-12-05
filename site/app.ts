@@ -1313,7 +1313,7 @@ const q = <T extends HTMLElement>(sel: string): T => {
 };
 
 const card = q<HTMLDivElement>('#card');
-const viewLogin = q<HTMLElement>('#view-login');
+const viewLanding = q<HTMLElement>('#view-landing');
 const viewHome = q<HTMLElement>('#view-home');
 const viewAlbum = q<HTMLElement>('#view-album');
 const viewAdd = q<HTMLElement>('#view-add');
@@ -1625,13 +1625,61 @@ toggleBtn.addEventListener('click', () => {
   passwordInput.focus();
 });
 
+// поле «повтор пароля» раскрывается и схлопывается плавно — карточка не прыгает
+let confirmH = 0;
+const confirmEase = 'height .45s var(--ge-ease), margin-bottom .45s var(--ge-ease)';
+const swapFade = (el: HTMLElement): void => {
+  if (typeof el.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  }
+};
+function showConfirmField(): void {
+  window.clearTimeout(confirmH);
+  confirmField.style.cssText = '';
+  confirmField.hidden = false;
+  const end = confirmField.offsetHeight;
+  confirmField.style.overflow = 'hidden';
+  confirmField.style.height = '0px';
+  confirmField.style.marginBottom = '0px';
+  void confirmField.offsetHeight;
+  confirmField.style.transition = confirmEase;
+  confirmField.style.height = `${end}px`;
+  confirmField.style.marginBottom = '18px';
+  confirmH = window.setTimeout(() => {
+    confirmField.style.cssText = '';
+  }, 520);
+}
+function hideConfirmField(): void {
+  window.clearTimeout(confirmH);
+  const start = confirmField.offsetHeight;
+  confirmField.style.overflow = 'hidden';
+  confirmField.style.height = `${start}px`;
+  confirmField.style.marginBottom = '18px';
+  void confirmField.offsetHeight;
+  confirmField.style.transition = confirmEase;
+  confirmField.style.height = '0px';
+  confirmField.style.marginBottom = '0px';
+  confirmH = window.setTimeout(() => {
+    confirmField.hidden = true;
+    confirmField.style.cssText = '';
+  }, 520);
+}
 authSwitch.addEventListener('click', () => {
   isRegisterMode = !isRegisterMode;
   brandTitle.textContent = isRegisterMode ? 'Регистрация' : 'Вход';
   submitLabel.textContent = isRegisterMode ? 'Создать аккаунт' : 'Войти';
-  confirmField.hidden = !isRegisterMode;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    confirmField.hidden = !isRegisterMode;
+  } else if (isRegisterMode) {
+    showConfirmField();
+  } else {
+    hideConfirmField();
+  }
   authSwitchHint.textContent = isRegisterMode ? 'уже есть аккаунт?' : 'нет аккаунта?';
   authSwitch.textContent = isRegisterMode ? 'войти' : 'создать';
+  swapFade(brandTitle);
+  swapFade(authSwitchHint);
+  swapFade(submitLabel);
   clearError();
 });
 
@@ -1680,7 +1728,7 @@ async function enterHome(): Promise<void> {
   success.classList.add('is-visible');
   await sleep(1350);
   success.classList.remove('is-visible');
-  await queueNav(() => swapTo(viewLogin, viewHome, () => {
+  await queueNav(() => swapTo(viewLanding, viewHome, () => {
     viewHome.scrollTop = 0;
     moveSegThumb();
   }));
@@ -1704,7 +1752,8 @@ logoutBtn.addEventListener('click', () => {
     await queueNav(async () => {
       viewStack.length = 0;
       viewStack.push({ view: 'home' });
-      await swapTo(viewHome, viewLogin);
+      await swapTo(viewHome, viewLanding);
+      viewLanding.scrollTop = 0; // возврат на обзор — с начала
     });
     viewHome.querySelectorAll<HTMLElement>('.album').forEach((el) => {
       el.classList.add('reveal');
@@ -1715,6 +1764,119 @@ logoutBtn.addEventListener('click', () => {
     card.classList.add('enter');
   })();
 });
+
+/* ---------- Обзор-лендинг: прогресс, переходы, появление секций ---------- */
+(() => {
+  const lp = q<HTMLElement>('#lp');
+  if (!lp) return;
+  const progress = q<HTMLElement>('#lp-progress');
+
+  const onScroll = (): void => {
+    if (!progress) return;
+    const max = lp.scrollHeight - lp.clientHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, lp.scrollTop / max) : 0})`;
+  };
+  lp.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // «Войти» / «Что внутри» — плавный переход по секциям (без смены экрана)
+  for (const btn of document.querySelectorAll<HTMLElement>('[data-lp-scroll]')) {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.lpScroll ?? '');
+      // jsdom не реализует scrollIntoView — вызываем только если он есть
+      target?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // вкладки чарта: активная вкладка «пружинит», набор строк уходит и приходит
+  // по очереди — плавно и без резких сдвигов высоты
+  const tabBtns = [...lp.querySelectorAll<HTMLButtonElement>('.lp-tabs__btn')];
+  const rankSets = [...lp.querySelectorAll<HTMLElement>('.lp-rank__set')];
+  let setSwapTimer = 0;
+  for (const btn of tabBtns) {
+    btn.addEventListener('click', () => {
+      const next = rankSets.find((set) => set.dataset.set === btn.dataset.set);
+      const current = rankSets.find((set) => set.classList.contains('is-active'));
+      if (!next || next === current) return;
+      for (const b of tabBtns) {
+        const on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      window.clearTimeout(setSwapTimer);
+      if (current) current.classList.add('is-leaving'); // размеренный уход
+      setSwapTimer = window.setTimeout(() => {
+        for (const set of rankSets) set.classList.remove('is-active', 'is-leaving');
+        next.classList.add('is-active'); // спокойный въезд нового набора
+      }, current ? 260 : 0);
+    });
+  }
+
+  // спойлер на слайде оценок: баллы плавно уходят в *** и обратно
+  const maskBtn = lp.querySelector<HTMLButtonElement>('.lp-mask');
+  maskBtn?.addEventListener('click', () => {
+    const scoresDemo = maskBtn.closest<HTMLElement>('.lp__demo');
+    if (!scoresDemo) return;
+    const spoiled = scoresDemo.classList.toggle('is-spoiled');
+    maskBtn.setAttribute('aria-pressed', String(spoiled));
+    for (const row of scoresDemo.querySelectorAll('.lp-track')) {
+      row.querySelector('.lp-track__val')?.setAttribute('aria-hidden', String(spoiled));
+      row.querySelector('.lp-track__mask')?.setAttribute('aria-hidden', String(!spoiled));
+    }
+  });
+
+  // аннотации: клик по строке с номером подсвечивает её и показывает карточку;
+  // высота контейнера перетекает плавно — слайд не прыгает при смене карточки
+  const annLines = [...lp.querySelectorAll<HTMLButtonElement>('.lp-lyric[data-ann]')];
+  const annItems = [...lp.querySelectorAll<HTMLElement>('.lp-ann-item')];
+  const annBox = lp.querySelector<HTMLElement>('.lp-anns');
+  let annH = 0;
+  for (const line of annLines) {
+    line.addEventListener('click', () => {
+      const prev = annItems.find((i) => i.classList.contains('is-active'));
+      const next = annItems.find((i) => i.dataset.ann === line.dataset.ann);
+      for (const l of annLines) l.classList.toggle('is-hl', l === line);
+      if (!next || prev === next) return;
+      const start = annBox ? annBox.offsetHeight : 0;
+      prev?.classList.remove('is-active');
+      next.classList.add('is-active');
+      if (annBox) {
+        const end = annBox.offsetHeight;
+        annBox.style.height = `${start}px`;
+        void annBox.offsetHeight;
+        annBox.style.height = `${end}px`;
+        window.clearTimeout(annH);
+        annH = window.setTimeout(() => {
+          annBox.style.height = '';
+        }, 520);
+      }
+    });
+  }
+
+  // секции проявляются при появлении в кадре; карточка входа «въезжает» при
+  // скролле к последней секции. Без IntersectionObserver (старые браузеры,
+  // jsdom) — показываем всё сразу, без анимации ожидания.
+  const secs = [...lp.querySelectorAll<HTMLElement>('.lp__sec')];
+  const playCardEnter = (): void => {
+    card.classList.remove('enter');
+    void card.offsetWidth;
+    card.classList.add('enter');
+  };
+  if ('IntersectionObserver' in window) {
+    lp.classList.add('is-anim');
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        if (entry.target.id === 'lp-enter') playCardEnter();
+        io.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    for (const sec of secs) io.observe(sec);
+  } else {
+    for (const sec of secs) sec.classList.add('is-in');
+  }
+})();
 
 /* ---------- Переключатель «альбомы | синглы» на главной ---------- */
 function moveSegThumb(): void {
@@ -8416,8 +8578,8 @@ function showDemoHint(): void {
 function showHomeDirect(): void {
   homeTitle.textContent = currentUser?.username ?? 'Гость';
   setAvatarEl(homeAvatar, currentUser);
-  viewLogin.classList.remove('is-visible');
-  viewLogin.style.display = 'none';
+  viewLanding.classList.remove('is-visible');
+  viewLanding.style.display = 'none';
   viewHome.style.display = '';
   viewHome.classList.add('is-visible');
   renderAlbums();

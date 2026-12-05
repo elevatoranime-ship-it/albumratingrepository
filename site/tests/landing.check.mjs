@@ -61,6 +61,8 @@ check('стили: навигация и прогресс выше секций'
 check('плотный контент: полка, вкладки, пилюли, статистика',
   ['lp-shelf', 'lp-tabs', 'lp__pills', 'lp__stats'].every((s) => html.includes(s)), true);
 const prose = html.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="[^"]*"/g, '');
+check('шапка: серифный мастхед с золотой линией, звезда убрана',
+  html.includes('class="lp__brand-name"') && stylesCss.includes('lp-brand-rule') && !html.includes('lp__star'), true);
 check('слово на странице — ровно один раз (логотип)', (prose.match(/пространство/gi) ?? []).length, 1);
 check('герой: частицы и шлейф v2 — «листайте», линия через край, светящаяся точка',
   ['lp__particles', 'lp__p--fire', 'lp__cue', 'листайте'].every((s) => html.includes(s))

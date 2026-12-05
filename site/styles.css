@@ -5078,8 +5078,10 @@ body.spoilers .track__slider:active::-moz-range-thumb { opacity: 1 !important; }
     background: var(--accent-soft);
     color: var(--text-dim);
   }
-  .lp-mask:active { transform: scale(0.975); }
 }
+/* нажатие работает и на тач-экранах; залипал раньше именно hover,
+   он и остался только для устройств с мышью */
+.lp-mask:active { transform: scale(0.975); }
 .lp-mask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lp-confirm {
   display: flex;
